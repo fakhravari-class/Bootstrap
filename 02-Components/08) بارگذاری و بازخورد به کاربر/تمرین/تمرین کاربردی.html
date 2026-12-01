@@ -1,0 +1,10 @@
+<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 8 — بارگذاری و بازخورد به کاربر</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">بارگذاری و بازخورد به کاربر</h1><p class="lead">نمایش انتظار، راهنما و نتیجهٔ عملیات</p><section class="border rounded p-4 bg-body-tertiary"><button id="save" class="btn btn-success">ذخیره</button><div id="message" class="toast mt-3" role="status"><div class="toast-body">ذخیره شد</div></div></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>Placeholder تصویر را تا بارگذاری نشان دهید و سپس حذف کنید.</li><li>دکمهٔ ذخیره Toast موفقیت نمایش دهد و خطا پیام جدا داشته باشد.</li><li>Progress سه مرحلهٔ سفارش را با متن و مقدار قابل دسترس نمایش دهید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2 text-start" dir="ltr"><code>&lt;button id=&quot;save&quot; class=&quot;btn btn-success&quot;&gt;ذخیره&lt;/button&gt;
+&lt;div class=&quot;toast-container position-fixed bottom-0 end-0 p-3&quot;&gt;
+  &lt;div id=&quot;message&quot; class=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;div class=&quot;toast-body&quot;&gt;نشانی ذخیره شد.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  const toast = bootstrap.Toast.getOrCreateInstance(document.querySelector(&quot;#message&quot;));
+  save.addEventListener(&quot;click&quot;, () =&gt; toast.show());
+&lt;/script&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>save.onclick=()=>bootstrap.Toast.getOrCreateInstance(message).show()</script></body></html>

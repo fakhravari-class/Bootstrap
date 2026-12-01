@@ -1,0 +1,12 @@
+<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 10 — چیدمان و اعتبارسنجی فرم</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">چیدمان و اعتبارسنجی فرم</h1><p class="lead">فرم سفارش واکنش‌گرا با پیام خطای راهگشا</p><section class="border rounded p-4 bg-body-tertiary"><form class="row g-3"><div class="col-12 col-md-6"><label class="form-label" for="name">نام</label><input id="name" class="form-control" required></div><div class="col-12 col-md-6"><label class="form-label" for="phone">همراه</label><input id="phone" class="form-control" type="tel" required></div><button class="btn btn-primary col-auto">ثبت</button></form></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>فرم تماس با constraintهای HTML بسازید.</li><li>فرم سفارش را روی موبایل تک‌ستونه و از md دو‌ستونه کنید.</li><li>اعتبارسنجی سفارشی، فوکوس نخستین خطا و پیام دسترس‌پذیر را پیاده کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2 text-start" dir="ltr"><code>&lt;form class=&quot;row g-3&quot; novalidate&gt;
+  &lt;div class=&quot;col-12 col-md-6&quot;&gt;
+    &lt;label for=&quot;name&quot; class=&quot;form-label&quot;&gt;نام گیرنده&lt;/label&gt;
+    &lt;input id=&quot;name&quot; class=&quot;form-control is-invalid&quot; required&gt;
+    &lt;div class=&quot;invalid-feedback&quot;&gt;نام را وارد کنید.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;col-12 col-md-6&quot;&gt;
+    &lt;label for=&quot;phone&quot; class=&quot;form-label&quot;&gt;شمارهٔ همراه&lt;/label&gt;
+    &lt;input id=&quot;phone&quot; class=&quot;form-control&quot; type=&quot;tel&quot; required&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;btn btn-primary col-auto&quot; type=&quot;submit&quot;&gt;ثبت&lt;/button&gt;
+&lt;/form&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script></script></body></html>

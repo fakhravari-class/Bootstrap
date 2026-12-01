@@ -1,52 +1,31 @@
-# دورهٔ جامع آموزش Bootstrap 6
+# دورهٔ جامع Bootstrap 5.3
 
-این مخزن یک مسیر آموزشی پروژه‌محور برای ساخت رابط فروشگاهی با Bootstrap، HTML و JavaScript است. نمونه‌های تمرین در هر جلسه یک موقعیت واقعی از فروشگاه ساده را نشان می‌دهند؛ مثل انتخاب ویژگی کالا، افزودن به سبد، پیگیری سفارش و چیدمان صفحه در موبایل.
+این مخزن یک مسیر پروژه‌محور برای ساخت فروشگاه واکنش‌گرا با Bootstrap 5.3 است. از راه‌اندازی و RTL شروع می‌کند و با اجزا، فرم‌ها، محتوا، چیدمان و JavaScript به پروژهٔ نهایی می‌رسد.
 
-## مسیر یادگیری
+## جلسه‌ها
 
-| جلسه | موضوع | محورهای اصلی |
-|---:|---|---|
-| ۱ | فرم‌ها؛ آشنایی و کنترل‌های ورودی | Overview، Field، Form control، Checkbox، Radio، Switch، Range، Input group، Floating labels و Form adorn |
-| ۲ | فرم‌ها؛ چیدمان و اعتبارسنجی | Chips، Combobox، Datepicker، OTP input، Password strength، Layout و Validation |
-| ۳ | دکمه‌ها و نشان‌ها | Button، Button group، Close button و Badge |
-| ۴ | کارت و فهرست محصول | Card، Avatar، Breadcrumb و List group |
-| ۵ | پیام و وضعیت عملیات | Alert، Toasts، Progress، Spinner و Placeholder |
-| ۶ | مسیر‌یابی فروشگاه | Navbar، Nav، Menu، Nav overflow، Pagination، Scrollspy و Toggler |
-| ۷ | نمایش محتوای مرحله‌ای | Accordion، Collapse، Stepper، Tab و Carousel |
-| ۸ | پنجره و راهنمای شناور | Dialog، Drawer، Popover و Tooltip |
-| ۹ | اتصال به JavaScript | JavaScript API، رویدادها، state و به‌روزرسانی رابط |
-| ۱۰ | Helpers | Focus ring، Hover lift، Icon link، Position، Stacks، Stretched link، Text truncation، Vertical rule و Visually hidden |
-| ۱۱ | Effects | Motion، Opacity و Shadows |
-| ۱۲ | Content | Reboot، Typography، Images، Tables و Prose |
-| ۱۳ | Layout | Breakpoints و Containers |
-| ۱۴ | Grid | Grid، Columns و Gutters |
-| ۱۵ | ترتیب و چیدمان پیشرفته | ساختار معنایی، ترتیب محتوا و چیدمان واکنش‌گرا |
-| ۱۶ | Display و Flexbox | چیدمان اجزای محصول و تراز محتوا |
-| ۱۷ | Utilities | فاصله، رنگ، اندازه و Z-index |
-| ۱۸ | آماده‌سازی پروژه | ساختار صفحه، بارگذاری CSS و JavaScript و پشتیبانی RTL |
-| ۱۹ | سفارشی‌سازی | Theme و Sass |
-| ۲۰ | ساخت دارایی‌های پروژه | npm، وابستگی‌ها و build |
-| ۲۱ | پروژهٔ پایانی | فروشگاه واکنش‌گرا با فهرست کالا، سبد و فرم سفارش |
+1. **آشنایی و راه‌اندازی بوت‌استرپ** — از صفحهٔ خالی تا نخستین رابط فروشگاهی
+2. **راست‌چین‌سازی و حالت‌های رنگی** — ساخت رابط فارسی با رنگ‌های معنادار
+3. **پیام‌ها، وضعیت‌ها و مسیر صفحه** — پاسخ پرسش، پیام وضعیت و مسیر صفحه
+4. **دکمه‌ها و محتوای بازشونده** — کنش روشن و نمایش جزئیات در زمان نیاز
+5. **کارت محصول، تصویر و گزینه‌های فرعی** — نمایش محصول و انتخاب‌های فرعی
+6. **فهرست‌ها، پنجره‌ها و سبد کناری** — فهرست، تأیید متمرکز و پنل کناری
+7. **منوها و پیمایش صفحه** — پیمایش روشن در سایت و میان نتیجه‌ها
+8. **بارگذاری و بازخورد به کاربر** — نمایش انتظار، راهنما و نتیجهٔ عملیات
+9. **ساخت کنترل‌های فرم** — از برچسب تا انتخاب و ورودی ترکیبی
+10. **چیدمان و اعتبارسنجی فرم** — فرم سفارش واکنش‌گرا با پیام خطای راهگشا
+11. **متن، تصویر و جدول** — خوانایی متن، تصویر واکنش‌گرا و جدول قابل استفاده
+12. **آیکون‌ها و دسترس‌پذیری** — افزودن نشانهٔ تصویری بدون ابهام
+13. **شبکه و چیدمان واکنش‌گرا** — چیدمان موبایل‌محور از ظرف تا شبکهٔ محصولات
+14. **فاصله، اندازه و جای‌گذاری** — فاصله، اندازه و جای‌گیری هماهنگ
+15. **اتصال بوت‌استرپ به جاوااسکریپت** — اتصال کنش کاربر به رفتار و state رابط
+16. **پروژهٔ نهایی: فروشگاه واکنش‌گرای خانه‌نو** — یکپارچه‌کردن کاتالوگ، سبد و ثبت سفارش
 
-در پوشهٔ هر جلسه، PDF همان جلسه و پوشهٔ «تمرین» قرار دارد. فایل‌های HTML داخل پوشهٔ تمرین را با مرورگر باز کنید. برای بارگذاری Bootstrap از CDN و نمایش تصاویر بیرونی، اتصال اینترنت لازم است.
-
-## نسخه و سازگاری
-
-نمونه‌ها بر اساس مستندات Bootstrap 6 نوشته شده‌اند. مستندات و CDN رسمی فعلی نسخهٔ 6.0.0-alpha.1 را نشان می‌دهند؛ این نسخه پیش‌انتشار است و ممکن است API آن تغییر کند. برای پروژهٔ واقعی، وضعیت انتشار و راهنمای مهاجرت را پیش از تثبیت وابستگی بررسی کنید.
-
-صفحه‌های فارسی از lang="fa" و dir="rtl" استفاده می‌کنند. در Bootstrap 6 پشتیبانی RTL بر پایهٔ ویژگی‌های منطقی CSS انجام می‌شود و به فایل CSS جداگانهٔ RTL نیاز ندارد.
-
-## فایل‌های مرجع مخزن
-
-در ریشهٔ مخزن، این منابع PDF نیز قرار دارند:
-
-- Bootstrap - Education Standard.pdf
-- Bootstrap-Cheat-Sheet-Fakhravari.pdf
-- Bootstrap.pdf
+هر جلسه یک جزوهٔ Word، خروجی PDF و پوشهٔ تمرین HTML دارد. نمونه‌ها با Bootstrap 5.3.9 و CSS راست‌به‌چپ نوشته شده‌اند.
 
 ## منابع رسمی
 
-- مستندات Bootstrap 6: https://getbootstrap.com/docs/6.0/
-- راهنمای شروع سریع: https://getbootstrap.com/docs/6.0/getting-started/introduction/
-- راهنمای مهاجرت به نسخهٔ 6: https://getbootstrap.com/docs/6.0/guides/migration/
-- نمونه‌های رسمی: https://getbootstrap.com/docs/6.0/examples/
+- [Bootstrap 5.3](https://getbootstrap.com/docs/5.3/)
+- [شروع سریع](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
+- [راهنمای RTL](https://getbootstrap.com/docs/5.3/getting-started/rtl/)
+- [Bootstrap Icons](https://icons.getbootstrap.com/)

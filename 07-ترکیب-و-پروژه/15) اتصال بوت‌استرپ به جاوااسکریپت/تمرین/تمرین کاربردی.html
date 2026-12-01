@@ -1,0 +1,8 @@
+<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 15 — اتصال بوت‌استرپ به جاوااسکریپت</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">اتصال بوت‌استرپ به جاوااسکریپت</h1><p class="lead">اتصال کنش کاربر به رفتار و state رابط</p><section class="border rounded p-4 bg-body-tertiary"><button id="add" class="btn btn-primary">افزودن <span id="count" class="badge text-bg-light">0</span></button></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>افزودن کالا تعداد سبد را زیاد کند.</li><li>تغییر تعداد، مبلغ کل و Toast را هماهنگ کند.</li><li>چرخهٔ بازشدن Offcanvas را ثبت کنید و درج HTML ناامن را حذف کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2 text-start" dir="ltr"><code>const count = document.querySelector(&quot;#cartCount&quot;);
+const toast = bootstrap.Toast.getOrCreateInstance(document.querySelector(&quot;#cartToast&quot;));
+document.querySelectorAll(&quot;[data-add]&quot;).forEach((button) =&gt; {
+  button.addEventListener(&quot;click&quot;, () =&gt; {
+    count.textContent = String(Number(count.textContent) + 1);
+    toast.show();
+  });
+});</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>add.onclick=()=>count.textContent=Number(count.textContent)+1</script></body></html>
