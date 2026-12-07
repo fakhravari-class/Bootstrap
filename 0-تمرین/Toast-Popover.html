@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Bootstrap Popover</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            min-height: 100vh;
+        }
+
+        .main {
+            max-width: 700px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #0003;
+        }
+
+        .myBtn {
+            min-width: 150px;
+            margin: 15px;
+            padding: 12px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="main text-center">
+
+
+
+            <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+
+                <!-- بالا -->
+                <button type="button" class="btn btn-primary myBtn" data-bs-toggle="popover" data-bs-placement="top"
+                    data-bs-content="این پیام در قسمت بالای دکمه نمایش داده می‌شود">
+
+                    Popover بالا
+
+                </button>
+
+                <!-- راست -->
+                <button type="button" class="btn btn-success myBtn" data-bs-toggle="popover" data-bs-placement="right"
+                    data-bs-content="این پیام در سمت راست دکمه نمایش داده می‌شود">
+
+                    Popover راست
+
+                </button>
+
+                <!-- پایین -->
+                <button type="button" class="btn btn-warning myBtn" data-bs-toggle="popover" data-bs-placement="bottom"
+                    data-bs-content="این پیام در قسمت پایین دکمه نمایش داده می‌شود">
+
+                    Popover پایین
+
+                </button>
+
+                <!-- چپ -->
+                <button type="button" class="btn btn-danger myBtn" data-bs-toggle="popover" data-bs-placement="left"
+                    data-bs-content="این پیام در سمت چپ دکمه نمایش داده می‌شود">
+
+                    Popover چپ
+
+                </button>
+
+            </div>
+
+            <hr>
+
+            <button class="btn btn-dark mt-3" onclick="closeAll()">
+                بستن همه پیام‌ها
+            </button>
+            <hr>
+
+            <button class="btn btn-dark mt-3" onclick="alert()">
+                نمایش  Toast
+            </button>
+        </div>
+
+
+
+        <div dir="ltr" id="liveToastBtn" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <img src="https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon.ico" class="rounded me-2" alt="...">
+                <strong class="me-auto">Bootstrap</strong>
+                <small>11 mins ago</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Hello, world! This is a toast message.
+            </div>
+        </div>
+
+
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let popoverList = document.querySelectorAll('[data-bs-toggle="popover"]');
+        popoverList.forEach(function (item) {
+            new bootstrap.Popover(item);
+        });
+
+        function closeAll() {
+            popoverList.forEach(function (item) {
+                let popover = bootstrap.Popover.getInstance(item);
+                if (popover) {
+                    popover.hide();
+                }
+            });
+        }
+
+
+        function alert() {
+            const toastBootstrap = bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToastBtn'));
+            toastBootstrap.show()
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>شبیه سازی API و Spinner</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f1f4f9;
+            font-family: Tahoma;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2 class="text-center mb-5">شبیه سازی API با JavaScript</h2>
+
+
+        <!-- نمونه 1: دریافت کاربران -->
+        <div class="box">
+
+            <h5>1. دریافت لیست کاربران</h5>
+
+            <button class="btn btn-primary" onclick="getUsers()">
+                دریافت کاربران
+            </button>
+
+            <div id="userLoading" class="loading" style="display:none">
+                <div class="spinner-border text-primary"></div>
+                <p class="mt-2">در حال دریافت کاربران...</p>
+            </div>
+
+            <div id="users" class="result"></div>
+
+        </div>
+
+
+        <!-- نمونه 2: دریافت محصولات -->
+        <div class="box">
+
+            <h5>2. دریافت محصولات</h5>
+
+            <button class="btn btn-success" onclick="getProducts()">
+                دریافت محصولات
+            </button>
+
+            <div id="productLoading" class="loading" style="display:none">
+                <div class="spinner-grow text-success"></div>
+                <p class="mt-2">در حال دریافت محصولات...</p>
+            </div>
+
+            <div id="products" class="result"></div>
+
+        </div>
+
+
+        <!-- نمونه 3: ورود کاربر -->
+        <div class="box">
+
+            <h5>3. شبیه سازی ورود کاربر</h5>
+
+            <input type="text" id="username" class="form-control mb-2" placeholder="نام کاربری">
+
+            <input type="password" id="password" class="form-control mb-3" placeholder="رمز عبور">
+
+            <button class="btn btn-warning" onclick="login()">
+                ورود
+            </button>
+
+            <div id="loginLoading" class="loading" style="display:none">
+                <div class="spinner-border text-warning"></div>
+                <p class="mt-2">در حال بررسی اطلاعات...</p>
+            </div>
+
+            <div id="loginResult" class="result"></div>
+
+        </div>
+
+
+        <!-- نمونه 4: آمار فروش -->
+        <div class="box">
+
+            <h5>4. دریافت آمار فروش</h5>
+
+            <button class="btn btn-danger" onclick="getSales()">
+                دریافت آمار
+            </button>
+
+            <div id="salesLoading" class="loading" style="display:none">
+                <div class="spinner-border text-danger"></div>
+                <p class="mt-2">در حال محاسبه آمار...</p>
+            </div>
+
+            <div id="salesResult" class="result"></div>
+
+        </div>
+
+
+        <!-- نمونه 5: دریافت اطلاعات با خطا -->
+        <div class="box">
+
+            <h5>5. شبیه سازی خطای API</h5>
+
+            <button class="btn btn-dark" onclick="getError()">
+                ارسال درخواست
+            </button>
+
+            <div id="errorLoading" class="loading" style="display:none">
+                <div class="spinner-border text-dark"></div>
+                <p class="mt-2">در حال ارتباط با سرور...</p>
+            </div>
+
+            <div id="errorResult" class="result"></div>
+
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+        // 1. دریافت کاربران
+        function getUsers() {
+
+            document.getElementById("users").innerHTML = "";
+            document.getElementById("userLoading").style.display = "block";
+
+            setTimeout(() => {
+                let users = [
+                    { id: 1, name: "علی", age: 22 },
+                    { id: 2, name: "محمد", age: 25 },
+                    { id: 3, name: "رضا", age: 28 }
+                ];
+
+                let html = "";
+
+                users.forEach(item => {
+
+                    html += `
+                    <div class="alert alert-primary">
+                        شناسه: ${item.id}
+                        <br>
+                        نام: ${item.name}
+                        <br>
+                        سن: ${item.age}
+                    </div>
+                `;
+                });
+
+                document.getElementById("users").innerHTML = html;
+                document.getElementById("userLoading").style.display = "none";
+            }, 2000);
+
+        }
+
+
+        // 2. دریافت محصولات
+        function getProducts() {
+
+            document.getElementById("products").innerHTML = "";
+            document.getElementById("productLoading").style.display = "block";
+            setTimeout(() => {
+
+                let products = [
+                    { name: "لپ تاپ", price: 45000000 },
+                    { name: "موبایل", price: 25000000 },
+                    { name: "هدفون", price: 1500000 }
+                ];
+
+                let html = `<div class="row">`;
+
+                products.forEach(item => {
+                    html += `
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>${item.name}</h5>
+                                <p class="text-success">
+                                    ${item.price.toLocaleString()} تومان
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                });
+
+                html += `</div>`;
+                document.getElementById("products").innerHTML = html;
+                document.getElementById("productLoading").style.display = "none";
+            }, 2500);
+
+        }
+
+
+        // 3. ورود کاربر
+        function login() {
+
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            document.getElementById("loginResult").innerHTML = "";
+            document.getElementById("loginLoading").style.display = "block";
+            setTimeout(() => {
+
+                document.getElementById("loginLoading").style.display = "none";
+                if (username === "admin" && password === "1234") {
+
+                    document.getElementById("loginResult").innerHTML = `
+                    <div class="alert alert-success">
+                        ورود با موفقیت انجام شد.
+                        خوش آمدید ${username}
+                    </div>
+                `;
+                } else {
+                    document.getElementById("loginResult").innerHTML = `
+                    <div class="alert alert-danger">
+                        نام کاربری یا رمز عبور اشتباه است.
+                    </div>
+                `;
+                }
+            }, 2000);
+
+        }
+
+
+        // 4. آمار فروش
+        function getSales() {
+            document.getElementById("salesResult").innerHTML = "";
+            document.getElementById("salesLoading").style.display = "block";
+
+            setTimeout(() => {
+                let sales = {
+                    count: 125,
+                    total: 85000000,
+                    customers: 78
+                };
+
+                document.getElementById("salesResult").innerHTML = `
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="alert alert-primary">
+                            تعداد فروش
+                            <h3>${sales.count}</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-success">
+                            مبلغ فروش
+                            <h3>${sales.total.toLocaleString()}</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-warning">
+                            مشتریان
+                            <h3>${sales.customers}</h3>
+                        </div>
+                    </div>
+                </div>
+
+            `;
+                document.getElementById("salesLoading").style.display = "none";
+            }, 3000);
+
+        }
+
+
+        // 5. شبیه سازی خطای API
+        function getError() {
+            document.getElementById("errorResult").innerHTML = "";
+            document.getElementById("errorLoading").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("errorLoading").style.display = "none";
+                document.getElementById("errorResult").innerHTML = `
+                <div class="alert alert-danger">
+                    خطا در ارتباط با سرور!
+                    کد خطا: 500
+                </div>
+            `;
+            }, 2000);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

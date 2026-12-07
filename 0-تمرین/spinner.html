@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>انواع Spinner در Bootstrap</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f1f4f9;
+            font-family: Tahoma;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px #00000012;
+            text-align: center;
+        }
+
+        h5 {
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2 class="text-center mb-5">انواع Spinner در Bootstrap</h2>
+
+        <!-- 1 -->
+        <div class="box">
+            <h5>1. Spinner ساده</h5>
+
+            <div class="spinner-border"></div>
+        </div>
+
+        <!-- 2 -->
+        <div class="box">
+            <h5>2. Spinner رنگی</h5>
+
+            <div class="spinner-border text-primary"></div>
+            <div class="spinner-border text-success"></div>
+            <div class="spinner-border text-danger"></div>
+            <div class="spinner-border text-warning"></div>
+            <div class="spinner-border text-info"></div>
+            <div class="spinner-border text-dark"></div>
+        </div>
+
+        <!-- 3 -->
+        <div class="box">
+            <h5>3. Spinner کوچک</h5>
+
+            <div class="spinner-border spinner-border-sm text-primary"></div>
+            <div class="spinner-border spinner-border-sm text-success"></div>
+            <div class="spinner-border spinner-border-sm text-danger"></div>
+        </div>
+
+        <!-- 4 -->
+        <div class="box">
+            <h5>4. Spinner بزرگ</h5>
+
+            <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;">
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="box">
+            <h5>5. Spinner Grow</h5>
+
+            <div class="spinner-grow text-primary"></div>
+            <div class="spinner-grow text-success"></div>
+            <div class="spinner-grow text-danger"></div>
+            <div class="spinner-grow text-warning"></div>
+            <div class="spinner-grow text-info"></div>
+        </div>
+
+        <!-- 6 -->
+        <div class="box">
+            <h5>6. Spinner Grow کوچک</h5>
+
+            <div class="spinner-grow spinner-grow-sm text-primary"></div>
+            <div class="spinner-grow spinner-grow-sm text-success"></div>
+            <div class="spinner-grow spinner-grow-sm text-danger"></div>
+        </div>
+
+        <!-- 7 -->
+        <div class="box">
+            <h5>7. Spinner همراه متن</h5>
+
+            <div class="d-flex justify-content-center align-items-center gap-3">
+                <div class="spinner-border text-primary"></div>
+                <strong>در حال بارگذاری اطلاعات...</strong>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="box">
+            <h5>8. Spinner داخل دکمه</h5>
+
+            <button class="btn btn-primary" disabled>
+                <span class="spinner-border spinner-border-sm"></span>
+                لطفاً صبر کنید
+            </button>
+
+            <button class="btn btn-success" disabled>
+                <span class="spinner-grow spinner-grow-sm"></span>
+                در حال ارسال
+            </button>
+        </div>
+
+        <!-- 9 -->
+        <div class="box">
+            <h5>9. Spinner داخل کارت</h5>
+
+            <div class="card mx-auto" style="max-width: 300px;">
+                <div class="card-body">
+                    <h5 class="card-title">اطلاعات کاربر</h5>
+
+                    <div class="spinner-border text-primary my-3"></div>
+
+                    <p class="text-muted">در حال دریافت اطلاعات...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="box">
+            <h5>10. Spinner تمام صفحه</h5>
+
+            <button class="btn btn-danger" onclick="showLoading()">
+                نمایش Loading
+            </button>
+
+            <div id="loading" style="display:none; position:fixed; inset:0;
+                 background:rgba(0,0,0,0.8); z-index:9999;
+                 justify-content:center; align-items:center;
+                 flex-direction:column; color:white;">
+
+                <div class="spinner-border text-light" style="width:4rem; height:4rem;">
+                </div>
+
+                <h5 class="mt-4">در حال بارگذاری...</h5>
+
+                <button class="btn btn-light mt-3" onclick="hideLoading()">بستن </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showLoading() {
+            document.getElementById("loading").style.display = "flex";
+        }
+
+        function hideLoading() {
+            document.getElementById("loading").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

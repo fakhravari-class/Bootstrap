@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>آموزش انواع Carousel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #e9edf5;
+            font-family: Tahoma, sans-serif;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 35px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        h2 {
+            font-weight: bold;
+            color: #222;
+        }
+
+        h4 {
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .carousel {
+            border-radius: 15px;
+            overflow: hidden;
+            background: #222;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* پس زمینه متن */
+        .carousel-caption {
+            right: 0;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            padding: 35px 15px 25px;
+
+            background: linear-gradient(to top,
+                    rgba(0, 0, 0, 0.95),
+                    rgba(0, 0, 0, 0.75),
+                    transparent);
+        }
+
+        .carousel-caption h5 {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px black;
+            margin-bottom: 12px;
+        }
+
+        .carousel-caption p {
+            color: white;
+            font-size: 17px;
+            font-weight: 500;
+            text-shadow: 1px 1px 4px black;
+            margin-bottom: 0;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 8%;
+            background: rgba(0, 0, 0, 0.20);
+        }
+
+        .carousel-indicators button {
+            width: 35px;
+            height: 5px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .carousel img {
+                height: 280px;
+            }
+
+            .carousel-caption {
+                padding: 20px 10px 15px;
+            }
+
+            .carousel-caption h5 {
+                font-size: 20px;
+            }
+
+            .carousel-caption p {
+                font-size: 13px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2 class="text-center mb-5">آموزش انواع Carousel در Bootstrap</h2>
+
+
+        <!-- 1 کروسل ساده -->
+        <div class="section">
+
+            <h4>1. کروسل ساده</h4>
+
+            <div id="carousel1" class="carousel slide">
+
+                <div class="carousel-inner">
+
+                    <div class="carousel-item active">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/e23b53f685b4a850545cd550b4249c5316aec61f_1786538642.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/e23b53f685b4a850545cd550b4249c5316aec61f_1786538642.jpg"
+                                alt="محصول اول">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول شماره یک</h5>
+                            <p>مشاهده تصاویر محصولات با کیفیت بالا</p>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/b9ef667e74bdc2c289ed7b18c5cdfe812cac23e4_1789726205.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/b9ef667e74bdc2c289ed7b18c5cdfe812cac23e4_1789726205.jpg"
+                                alt="محصول دوم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول شماره دو</h5>
+                            <p>طراحی زیبا و کیفیت مناسب</p>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/95da111ee7346e853ab993cc598c5249d5c20bab_1776242014.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/95da111ee7346e853ab993cc598c5249d5c20bab_1776242014.jpg"
+                                alt="محصول سوم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول شماره سه</h5>
+                            <p>تصاویر محصولات در Carousel</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" data-bs-target="#carousel1" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" data-bs-target="#carousel1" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 2 کروسل با نشانگر -->
+        <div class="section">
+
+            <h4>2. کروسل با Indicators</h4>
+
+            <div id="carousel2" class="carousel slide">
+
+                <div class="carousel-indicators">
+                    <button data-bs-target="#carousel2" data-bs-slide-to="0" class="active"></button>
+                    <button data-bs-target="#carousel2" data-bs-slide-to="1"></button>
+                    <button data-bs-target="#carousel2" data-bs-slide-to="2"></button>
+                </div>
+
+                <div class="carousel-inner">
+
+                    <div class="carousel-item active">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/ff51caab21784e08c994f669156402c9bf3ae444_1776242014.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/ff51caab21784e08c994f669156402c9bf3ae444_1776242014.jpg"
+                                alt="محصول چهارم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول چهارم</h5>
+                            <p>برای مشاهده تصویر روی عکس کلیک کنید</p>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/8c3da47a2de9301753aa6b09a14b73a06af9e739_1776242026.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/8c3da47a2de9301753aa6b09a14b73a06af9e739_1776242026.jpg"
+                                alt="محصول پنجم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول پنجم</h5>
+                            <p>نمایش تصاویر با نشانگر پایین</p>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/51e30b88c7793b520e58b6d021e093a57b2af0cf_1776242031.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/51e30b88c7793b520e58b6d021e093a57b2af0cf_1776242031.jpg"
+                                alt="محصول ششم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول ششم</h5>
+                            <p>حرکت بین تصاویر با نشانگرها</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" data-bs-target="#carousel2" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" data-bs-target="#carousel2" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 3 کروسل خودکار -->
+        <div class="section">
+
+            <h4>3. کروسل خودکار</h4>
+
+            <div id="carousel3" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+
+                <div class="carousel-inner">
+
+                    <div class="carousel-item active">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/b9647f18c4d6b60a04eadb9f652e4cf2e2147c69_1776242057.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/b9647f18c4d6b60a04eadb9f652e4cf2e2147c69_1776242057.jpg"
+                                alt="محصول هفتم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول هفتم</h5>
+                            <p>این اسلایدر هر دو ثانیه تغییر می‌کند</p>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/d8412849e708e46f43c900ea12dc2f4648ef1586_1776242061.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/d8412849e708e46f43c900ea12dc2f4648ef1586_1776242061.jpg"
+                                alt="محصول هشتم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول هشتم</h5>
+                            <p>حرکت خودکار بین تصاویر</p>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/9b73cb05ad418ea16fba94975c58af5446cb1452_1776242064.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/9b73cb05ad418ea16fba94975c58af5446cb1452_1776242064.jpg"
+                                alt="محصول نهم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول نهم</h5>
+                            <p>نمایش خودکار تصاویر محصولات</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" data-bs-target="#carousel3" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" data-bs-target="#carousel3" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 4 کروسل همراه متن -->
+        <div class="section">
+
+            <h4>4. کروسل همراه با متن</h4>
+
+            <div id="carousel4" class="carousel slide">
+
+                <div class="carousel-inner">
+
+                    <div class="carousel-item active">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/2c04bff31689e74905cf48d73a4e760cd9db437f_1776242068.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/2c04bff31689e74905cf48d73a4e760cd9db437f_1776242068.jpg"
+                                alt="محصول دهم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول ویژه اول</h5>
+                            <p>در این قسمت می‌توان توضیحات کامل محصول را نمایش داد.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/34e9338a08039af0831e75821276a3c611e7d566_1776242073.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/34e9338a08039af0831e75821276a3c611e7d566_1776242073.jpg"
+                                alt="محصول یازدهم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول ویژه دوم</h5>
+                            <p>عنوان و توضیحات روی پس‌زمینه تیره نمایش داده می‌شوند.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" data-bs-target="#carousel4" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" data-bs-target="#carousel4" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 5 کروسل با افکت Fade -->
+        <div class="section">
+
+            <h4>5. کروسل با افکت Fade</h4>
+
+            <div id="carousel5" class="carousel slide carousel-fade">
+
+                <div class="carousel-inner">
+
+                    <div class="carousel-item active">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/f721fc91c449675b44de237012602b3084c14e87_1791035176.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/f721fc91c449675b44de237012602b3084c14e87_1791035176.jpg"
+                                alt="محصول دوازدهم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول شماره دوازده</h5>
+                            <p>نمایش تصویر با افکت محو شدن</p>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/1d7a8f1ba2d5985c74c6d2183cf05b4ff65749d0_1791035177.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/1d7a8f1ba2d5985c74c6d2183cf05b4ff65749d0_1791035177.jpg"
+                                alt="محصول سیزدهم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول شماره سیزده</h5>
+                            <p>تغییر تصاویر با افکت Fade</p>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <a href="https://dkstatics-public.digikala.com/digikala-products/7021d9cac8ee8919c9d316f8a4f82437afc32f72_1791035177.jpg"
+                            target="_blank">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/7021d9cac8ee8919c9d316f8a4f82437afc32f72_1791035177.jpg"
+                                alt="محصول چهاردهم">
+                        </a>
+
+                        <div class="carousel-caption">
+                            <h5>محصول شماره چهارده</h5>
+                            <p>افکت انتقال نرم بین تصاویر</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" data-bs-target="#carousel5" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" data-bs-target="#carousel5" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
