@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>شگفت انگیز دیجی کالا</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <style>
+        body {
+            font-family: Tahoma;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .amazing-section {
+            background: #d92b50;
+            border-radius: 20px;
+            padding: 15px 10px;
+            display: flex;
+            gap: 15px;
+            align-items: stretch;
+        }
+
+        /* عنوان شگفت انگیز */
+        .amazing-title {
+            width: 150px;
+            min-width: 150px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .amazing-title .percent {
+            font-size: 65px;
+            font-weight: bold;
+        }
+
+        .amazing-title h4 {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .amazing-title a {
+            background: white;
+            color: #333;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        /* Swiper */
+        .productSwiper {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            padding: 10px 0 40px;
+        }
+
+        .swiper-slide {
+            height: auto;
+        }
+
+        /* کارت محصول */
+        .product-card {
+            text-align: center;
+            padding: 10px;
+            border-left: 3px solid #d92b50;
+            height: 100%;
+            background: white;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+        }
+
+        .product-card h6 {
+            font-size: 12px;
+            line-height: 1.8;
+            height: 45px;
+            overflow: hidden;
+            margin: 10px 0;
+            color: #444;
+        }
+
+        .old-price {
+            color: #aaa;
+            font-size: 10px;
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background: #d92b50;
+            color: white;
+            border-radius: 20px;
+            padding: 3px 7px;
+            font-size: 10px;
+        }
+
+        .new-price {
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 10px;
+            white-space: nowrap;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            width: 30px;
+            height: 30px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            color: #444;
+        }
+
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 13px;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #d92b50;
+        }
+
+        /* موبایل */
+        @media(max-width: 576px) {
+
+            .amazing-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .amazing-title {
+                width: 100%;
+                min-width: 100%;
+                flex: none;
+                padding: 10px;
+            }
+
+            .amazing-title .percent {
+                font-size: 40px;
+            }
+
+            .productSwiper {
+                width: 100%;
+                min-width: 0;
+                flex: none;
+            }
+
+            .product-card img {
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid">
+
+        <div class="amazing-section">
+
+            <!-- عنوان -->
+            <div class="amazing-title">
+
+                <div class="percent">٪</div>
+
+                <h4>شگفت انگیز</h4>
+
+                <p>پیشنهادهای ویژه</p>
+
+                <a href="#">مشاهده همه ❮</a>
+
+            </div>
+
+            <!-- اسلایدر -->
+            <div class="swiper productSwiper">
+
+                <div class="swiper-wrapper" id="productList">
+
+                    <div class="swiper-slide">
+                        <div class="text-center p-5">
+                            در حال دریافت محصولات...
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+
+                <div class="swiper-pagination"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+
+        // آدرس API
+        const API_URL = "https://fakestoreapi.com/products?limit=12";
+
+        // فرمت قیمت
+        function formatPrice(price) {
+            return Math.round(price * 100000).toLocaleString("fa-IR");
+        }
+
+        // دریافت محصولات
+        async function getProducts() {
+            const productList = document.getElementById("productList");
+            try {
+
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error("خطا در دریافت محصولات");
+                }
+
+                const products = await response.json();
+                // پاک کردن Loading
+                productList.innerHTML = "";
+
+                // ساخت کارت محصولات
+                productList.innerHTML = products.map(product => {
+
+                    const discount = 15;
+                    const oldPrice = product.price / (1 - discount / 100);
+
+                    return `
+    <div class="swiper-slide">
+        <div class="product-card">
+            <img src="${product.image}" alt="${product.title}" loading="lazy">
+            <h6>${product.title}</h6>
+            <div>
+                <span class="discount">${discount}%</span>
+
+                <span class="old-price">${formatPrice(oldPrice)} تومان</span>
+            </div>
+
+            <div class="new-price">${formatPrice(product.price)} تومان</div>
+
+            <button class="btn btn-sm btn-success w-100 mt-2">مشاهده محصول</button>
+        </div>
+    </div>
+`;
+                }).join("");
+
+                // راه اندازی Swiper بعد از دریافت محصولات
+                new Swiper(".productSwiper", {
+                    slidesPerView: 1,
+                    spaceBetween: 0,
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev"
+                    },
+                    pagination: {
+                        el: ".swiper-pagination",
+                        clickable: true
+                    },
+                    breakpoints: {
+                        576: {
+                            slidesPerView: 2
+                        },
+                        768: {
+                            slidesPerView: 3
+                        },
+                        992: {
+                            slidesPerView: 4
+                        },
+                        1200: {
+                            slidesPerView: 6
+                        }
+                    }
+                });
+            } catch (error) {
+
+                productList.innerHTML = `<div class="swiper-slide p-4 text-center">خطا در دریافت محصولات!</div>
+            `;
+                console.error(error);
+            }
+
+        }
+
+        // اجرای دریافت محصولات
+        getProducts();
+
+    </script>
+
+</body>
+
+</html>

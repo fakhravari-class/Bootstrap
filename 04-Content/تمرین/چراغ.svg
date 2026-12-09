@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="چراغ مطالعه با پایه قابل تنظیم">
+  <rect width="640" height="280" fill="#e8eff4"/>
+  <rect x="90" y="225" width="460" height="16" rx="8" fill="#a67b55"/>
+  <ellipse cx="315" cy="220" rx="66" ry="10" fill="#334155"/>
+  <path d="M315 215 L315 170 L365 105" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+  <path d="M365 105 Q405 65 447 95 L421 138 Q390 118 348 131 Z" fill="#475569"/>
+  <circle cx="365" cy="105" r="9" fill="#1e293b"/>
+  <path d="M395 143 L365 218 L500 218 L430 144" fill="#fde68a" opacity=".5"/>
+</svg>

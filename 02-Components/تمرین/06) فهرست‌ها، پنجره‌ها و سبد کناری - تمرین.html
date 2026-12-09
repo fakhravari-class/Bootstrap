@@ -1,8 +1,94 @@
-<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 6 — فهرست‌ها، پنجره‌ها و سبد کناری</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">فهرست‌ها، پنجره‌ها و سبد کناری</h1><p class="lead">فهرست، تأیید متمرکز و پنل کناری</p><section class="border rounded p-4 bg-body-tertiary"><button class="btn btn-primary" data-bs-toggle="offcanvas" data-bs-target="#cart">سبد خرید</button><div class="offcanvas offcanvas-end" tabindex="-1" id="cart"><div class="offcanvas-header"><h2 class="h5">سبد خرید</h2><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="بستن"></button></div><div class="offcanvas-body"><ul class="list-group"><li class="list-group-item">چراغ آوا</li></ul></div></div></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>List group رنگ یا سایز بسازید و انتخاب‌شده را مشخص کنید.</li><li>Offcanvas سبد با تعداد و مبلغ کل بسازید.</li><li>حذف کالا را با Modal تأیید کنید و بستن با Escape و بازگشت فوکوس را بسنجید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;button class=&quot;btn btn-primary&quot; data-bs-toggle=&quot;offcanvas&quot; data-bs-target=&quot;#cart&quot;&gt;سبد خرید&lt;/button&gt;
-&lt;div class=&quot;offcanvas offcanvas-end&quot; tabindex=&quot;-1&quot; id=&quot;cart&quot; aria-labelledby=&quot;cartTitle&quot;&gt;
-  &lt;div class=&quot;offcanvas-header&quot;&gt;
-    &lt;h2 class=&quot;offcanvas-title h5&quot; id=&quot;cartTitle&quot;&gt;سبد خرید&lt;/h2&gt;
-    &lt;button class=&quot;btn-close&quot; data-bs-dismiss=&quot;offcanvas&quot; aria-label=&quot;بستن&quot;&gt;&lt;/button&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;offcanvas-body&quot;&gt;&lt;ul class=&quot;list-group&quot;&gt;&lt;li class=&quot;list-group-item&quot;&gt;چراغ آوا — ۱٬۲۵۰٬۰۰۰ تومان&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
-&lt;/div&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>جلسهٔ 6: فهرست‌ها، پنجره‌ها و سبد کناری | تمرین</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css">
+<style>body{font-family:Tahoma,sans-serif;line-height:1.9}pre{direction:ltr;text-align:left;unicode-bidi:isolate;overflow:auto;white-space:pre;font:14px/1.7 Consolas,monospace;background:#f3f6fa;color:#20354b;border:1px solid #d6e0ec;border-left:4px solid #2674e8;border-radius:.5rem;padding:1rem}.tag{color:#d63357}.kw,.attr{color:#7048c8}.str{color:#078344}</style></head>
+<body class="bg-body-tertiary"><main class="container py-4 py-md-5"><h1 class="h3">جلسهٔ 6: فهرست‌ها، پنجره‌ها و سبد کناری</h1><p class="text-body-secondary">List group ردیف‌های کالا را مرتب می‌کند؛ Offcanvas به کاربر اجازه می‌دهد بدون ترک صفحه سبد را از کنار باز کند. Modal برای تأیید حذف به کار می‌رود تا کاربر پیش از حذف فرصت تصمیم‌گیری داشته باشد. در نمونه ابتدا کالا را اضافه کنید، سپس پنل سبد را باز کنید و حذف را تأیید کنید. پیش از نمایش پنجرهٔ تأیید، پنل سبد بسته می‌شود تا دو لایه روی هم قرار نگیرند؛ پس از بستن پنجره، سبد دوباره باز می‌شود. پس از حذف آخرین کالا، پیام خالی‌بودن سبد و تعداد صفر نمایش داده می‌شود.</p><section class="bg-body border rounded-3 p-4 shadow-sm" id="shop" aria-label="نمونهٔ فروشگاهی"><div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" id="add" type="button">افزودن چراغ</button><button class="btn btn-outline-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart">سبد خرید (<span id="count">۰</span>)</button></div><div class="offcanvas offcanvas-end" tabindex="-1" id="cart" aria-labelledby="cart-title"><div class="offcanvas-header"><h2 class="h5 offcanvas-title" id="cart-title">سبد خرید</h2><button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="بستن"></button></div><div class="offcanvas-body"><ul class="list-group mb-3" id="cart-list"></ul><p id="empty" role="status">سبد خرید خالی است.</p><button class="btn btn-outline-danger" id="ask-remove" type="button" disabled>حذف چراغ</button></div></div><div class="modal fade" id="confirm-remove" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h5" id="modal-title">حذف کالا</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="بستن"></button></div><div class="modal-body">چراغ از سبد حذف شود؟</div><div class="modal-footer"><button class="btn btn-secondary" type="button" data-bs-dismiss="modal">انصراف</button><button class="btn btn-danger" id="remove" type="button" data-bs-dismiss="modal">حذف</button></div></div></div></div></section><section class="bg-body border rounded-3 p-4 mt-4"><h2 class="h5">چالش‌های تمرین</h2><ol class="vstack gap-2 mb-0"><li>نام و قیمت کالای داخل سبد را تغییر دهید.</li><li>برای دو کالا مبلغ کل را حساب کنید.</li><li>حذف را با Modal تأیید کنید و بعد از خالی‌شدن سبد پیام مناسب نشان دهید.</li></ol></section><section class="bg-body border rounded-3 p-4 mt-4"><h2 class="h5">راهنمای کد</h2><details><summary>کد HTML نمونه</summary><pre dir="ltr"><code><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;d-flex gap-2 flex-wrap&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-primary&quot;</span> <span class="attr">id</span>=<span class="str">&quot;add&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span><span class="tag">&gt;</span>افزودن چراغ<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-outline-primary&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> data-bs-toggle=<span class="str">&quot;offcanvas&quot;</span> data-bs-target=<span class="str">&quot;#cart&quot;</span> aria-controls=<span class="str">&quot;cart&quot;</span><span class="tag">&gt;</span>سبد خرید (<span class="tag">&lt;span</span> <span class="attr">id</span>=<span class="str">&quot;count&quot;</span><span class="tag">&gt;</span>۰<span class="tag">&lt;/span</span><span class="tag">&gt;</span>)<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;offcanvas offcanvas-end&quot;</span> tabindex=<span class="str">&quot;-1&quot;</span> <span class="attr">id</span>=<span class="str">&quot;cart&quot;</span> aria-labelledby=<span class="str">&quot;cart-title&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;offcanvas-header&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;h2</span> <span class="attr">class</span>=<span class="str">&quot;h5 offcanvas-title&quot;</span> <span class="attr">id</span>=<span class="str">&quot;cart-title&quot;</span><span class="tag">&gt;</span>سبد خرید<span class="tag">&lt;/h2</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn-close&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> data-bs-dismiss=<span class="str">&quot;offcanvas&quot;</span> aria-label=<span class="str">&quot;بستن&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;offcanvas-body&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;ul</span> <span class="attr">class</span>=<span class="str">&quot;list-group mb-3&quot;</span> <span class="attr">id</span>=<span class="str">&quot;cart-list&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/ul</span><span class="tag">&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="str">&quot;empty&quot;</span> role=<span class="str">&quot;status&quot;</span><span class="tag">&gt;</span>سبد خرید خالی است.<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-outline-danger&quot;</span> <span class="attr">id</span>=<span class="str">&quot;ask-remove&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> disabled<span class="tag">&gt;</span>حذف چراغ<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;modal fade&quot;</span> <span class="attr">id</span>=<span class="str">&quot;confirm-remove&quot;</span> tabindex=<span class="str">&quot;-1&quot;</span> aria-labelledby=<span class="str">&quot;modal-title&quot;</span> aria-hidden=<span class="str">&quot;true&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;modal-dialog&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;modal-content&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;modal-header&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;h2</span> <span class="attr">class</span>=<span class="str">&quot;modal-title h5&quot;</span> <span class="attr">id</span>=<span class="str">&quot;modal-title&quot;</span><span class="tag">&gt;</span>حذف کالا<span class="tag">&lt;/h2</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn-close&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> data-bs-dismiss=<span class="str">&quot;modal&quot;</span> aria-label=<span class="str">&quot;بستن&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;modal-body&quot;</span><span class="tag">&gt;</span>چراغ از سبد حذف شود؟<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;modal-footer&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-secondary&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> data-bs-dismiss=<span class="str">&quot;modal&quot;</span><span class="tag">&gt;</span>انصراف<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-danger&quot;</span> <span class="attr">id</span>=<span class="str">&quot;remove&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> data-bs-dismiss=<span class="str">&quot;modal&quot;</span><span class="tag">&gt;</span>حذف<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre></details><details><summary>کد JavaScript نمونه</summary><pre dir="ltr"><code><span class="kw">let</span> count = 0;
+<span class="kw">const</span> formatter = <span class="kw">new</span> Intl.NumberFormat(<span class="str">&quot;fa-IR&quot;</span>);
+<span class="kw">function</span> renderCart() {
+  <span class="kw">const</span> list = document.querySelector(<span class="str">&quot;#cart-list&quot;</span>);
+  list.replaceChildren();
+  <span class="kw">if</span> (count <span class="tag">&gt;</span> 0) {
+    <span class="kw">const</span> item = document.createElement(<span class="str">&quot;li&quot;</span>);
+    item.className = <span class="str">&quot;list-group-item&quot;</span>;
+    item.textContent = `چراغ مطالعه — تعداد ${formatter.format(count)}`;
+    list.append(item);
+  }
+  document.querySelector(<span class="str">&quot;#count&quot;</span>).textContent = formatter.format(count);
+  document.querySelector(<span class="str">&quot;#empty&quot;</span>).hidden = count <span class="tag">&gt;</span> 0;
+  document.querySelector(<span class="str">&quot;#ask-remove&quot;</span>).disabled = count === 0;
+}
+document.querySelector(<span class="str">&quot;#add&quot;</span>).addEventListener(<span class="str">&quot;click&quot;</span>, () =<span class="tag">&gt;</span> { count += 1; renderCart(); });
+document.querySelector(<span class="str">&quot;#remove&quot;</span>).addEventListener(<span class="str">&quot;click&quot;</span>, () =<span class="tag">&gt;</span> { count = 0; renderCart(); });
+<span class="kw">const</span> cart = document.querySelector(&quot;#cart&quot;);
+<span class="kw">const</span> confirmation = document.querySelector(&quot;#confirm-remove&quot;);
+document.querySelector(&quot;#ask-remove&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  cart.addEventListener(&quot;hidden.bs.offcanvas&quot;, () =&gt; {
+    bootstrap.Modal.getOrCreateInstance(confirmation).show();
+  }, { once: true });
+  bootstrap.Offcanvas.getOrCreateInstance(cart).hide();
+});
+confirmation.addEventListener(&quot;hidden.bs.modal&quot;, () =&gt; {
+  bootstrap.Offcanvas.getOrCreateInstance(cart).show();
+});</code></pre></details></section></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>
+let count = 0;
+const formatter = new Intl.NumberFormat("fa-IR");
+function renderCart() {
+  const list = document.querySelector("#cart-list");
+  list.replaceChildren();
+  if (count > 0) {
+    const item = document.createElement("li");
+    item.className = "list-group-item";
+    item.textContent = `چراغ مطالعه — تعداد ${formatter.format(count)}`;
+    list.append(item);
+  }
+  document.querySelector("#count").textContent = formatter.format(count);
+  document.querySelector("#empty").hidden = count > 0;
+  document.querySelector("#ask-remove").disabled = count === 0;
+}
+document.querySelector("#add").addEventListener("click", () => { count += 1; renderCart(); });
+document.querySelector("#remove").addEventListener("click", () => { count = 0; renderCart(); });
+const cart = document.querySelector("#cart");
+const confirmation = document.querySelector("#confirm-remove");
+document.querySelector("#ask-remove").addEventListener("click", () => {
+  cart.addEventListener("hidden.bs.offcanvas", () => {
+    bootstrap.Modal.getOrCreateInstance(confirmation).show();
+  }, { once: true });
+  bootstrap.Offcanvas.getOrCreateInstance(cart).hide();
+});
+confirmation.addEventListener("hidden.bs.modal", () => {
+  bootstrap.Offcanvas.getOrCreateInstance(cart).show();
+});
+</script></body></html>

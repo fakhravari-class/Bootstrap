@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>اسلایدر شگفت انگیز</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <style>
+        body {
+            font-family: Tahoma;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        /* بخش اصلی */
+        .amazing-section {
+            background: #d92b50;
+            border-radius: 20px;
+            padding: 20px 10px;
+            display: flex;
+            align-items: stretch;
+            gap: 15px;
+        }
+
+        /* عنوان شگفت انگیز */
+        .amazing-title {
+            width: 150px;
+            min-width: 150px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .amazing-title .percent {
+            font-size: 65px;
+            font-weight: bold;
+        }
+
+        .amazing-title h4 {
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .amazing-title p {
+            font-size: 13px;
+            margin: 20px 0;
+        }
+
+        .amazing-title a {
+            background: white;
+            color: #333;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        /* اسلایدر */
+        .productSwiper {
+            flex: 1;
+            min-width: 0;
+            background: white;
+            border-radius: 10px;
+            padding: 15px 0 35px;
+        }
+
+        /* کارت محصول */
+        .product-card {
+            text-align: center;
+            padding: 5px 10px;
+            border-left: 4px solid #d92b50;
+            height: 100%;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+        }
+
+        .product-card h6 {
+            font-size: 13px;
+            line-height: 1.8;
+            height: 48px;
+            overflow: hidden;
+            margin: 10px 0;
+            color: #444;
+        }
+
+        .old-price {
+            color: #aaa;
+            font-size: 11px;
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background: #d92b50;
+            color: white;
+            border-radius: 20px;
+            padding: 3px 7px;
+            font-size: 11px;
+        }
+
+        .new-price {
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 8px;
+            white-space: nowrap;
+        }
+
+        /* دکمه های اسلایدر */
+        .swiper-button-next,
+        .swiper-button-prev {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            color: #444;
+        }
+
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+
+        @media (max-width: 576px) {
+
+            .amazing-section {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px;
+            }
+
+            .amazing-title {
+                width: 100%;
+                min-width: 100%;
+                flex: none;
+                padding: 15px;
+            }
+
+            .amazing-title .percent {
+                font-size: 40px;
+            }
+
+            .amazing-title p {
+                margin: 10px 0;
+            }
+
+            .productSwiper {
+                width: 100%;
+                min-width: 0;
+                flex: none;
+                height: auto;
+            }
+
+            .swiper-slide {
+                height: auto;
+            }
+
+            .product-card {
+                height: 100%;
+            }
+
+            .product-card img {
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid">
+
+        <div class="amazing-section">
+
+            <!-- عنوان سمت راست -->
+            <div class="amazing-title">
+
+                <div class="percent">٪</div>
+
+                <h4>شگفت‌انگیز</h4>
+
+                <p>۱۲ : ۳۴ : ۵۷</p>
+
+                <a target="_blank"
+                    href="https://www.digikala.com/product/dkp-20855472/%D9%84%D9%BE%20%D8%AA%D8%A7%D9%BE%2016%20%D8%A7%DB%8C%D9%86%DA%86%DB%8C%20%D9%84%D9%86%D9%88%D9%88%20%D9%85%D8%AF%D9%84%20ideapad%20slim%203%2016irh10-i7%2013620h-16gb%20ddr5%204800mhz-512gb%20ssd-ips/?variant_id=84526781&product_id=20855472">مشاهده
+                    همه ❮</a>
+
+            </div>
+
+
+            <!-- اسلایدر محصولات -->
+            <div class="swiper productSwiper">
+
+                <div class="swiper-wrapper">
+
+                    <!-- محصول 1 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/7d0a5870b85583f4e23dbbcaaa324e561a33b282_1762678136.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+                                alt="لپ تاپ">
+                            <h6>لپ تاپ مدل حرفه‌ای مناسب کار و طراحی</h6>
+                            <div>
+                                <span class="discount">۱۸٪</span>
+                                <span class="old-price">۳۰,۰۰۰,۰۰۰</span>
+                            </div>
+                            <div class="new-price">۲۵,۰۰۰,۰۰۰ تومان</div>
+                        </div>
+                    </div>
+
+                    <!-- محصول 2 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/7d0a5870b85583f4e23dbbcaaa324e561a33b282_1762678136.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+                                alt="لپ تاپ">
+                            <h6>لپ تاپ اپل مدل جدید با حافظه بالا</h6>
+                            <div>
+                                <span class="discount">۲۰٪</span>
+                                <span class="old-price">۵۰,۰۰۰,۰۰۰</span>
+                            </div>
+                            <div class="new-price">۴۰,۰۰۰,۰۰۰ تومان</div>
+                        </div>
+                    </div>
+
+                    <!-- محصول 3 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/7d0a5870b85583f4e23dbbcaaa324e561a33b282_1762678136.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+                                alt="ساعت">
+                            <h6>ساعت هوشمند مدل اسپرت و جدید</h6>
+                            <div>
+                                <span class="discount">۱۵٪</span>
+                                <span class="old-price">۳,۰۰۰,۰۰۰</span>
+                            </div>
+                            <div class="new-price">۲,۵۵۰,۰۰۰ تومان</div>
+                        </div>
+                    </div>
+
+                    <!-- محصول 4 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/7d0a5870b85583f4e23dbbcaaa324e561a33b282_1762678136.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+                                alt="هدفون">
+                            <h6>هدفون بی سیم با کیفیت صدای عالی</h6>
+                            <div>
+                                <span class="discount">۳۰٪</span>
+                                <span class="old-price">۲,۰۰۰,۰۰۰</span>
+                            </div>
+                            <div class="new-price">۱,۴۰۰,۰۰۰ تومان</div>
+                        </div>
+                    </div>
+
+                    <!-- محصول 5 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/7d0a5870b85583f4e23dbbcaaa324e561a33b282_1762678136.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+                                alt="دوربین">
+                            <h6>دوربین عکاسی دیجیتال حرفه‌ای</h6>
+                            <div>
+                                <span class="discount">۱۰٪</span>
+                                <span class="old-price">۱۵,۰۰۰,۰۰۰</span>
+                            </div>
+                            <div class="new-price">۱۳,۵۰۰,۰۰۰ تومان</div>
+                        </div>
+                    </div>
+
+                    <!-- محصول 6 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/7d0a5870b85583f4e23dbbcaaa324e561a33b282_1762678136.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+                                alt="ساعت هوشمند">
+                            <h6>ساعت هوشمند با امکانات ورزشی</h6>
+                            <div>
+                                <span class="discount">۲۵٪</span>
+                                <span class="old-price">۴,۰۰۰,۰۰۰</span>
+                            </div>
+                            <div class="new-price">۳,۰۰۰,۰۰۰ تومان</div>
+                        </div>
+                    </div>
+
+                    <!-- محصول 7 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/7d0a5870b85583f4e23dbbcaaa324e561a33b282_1762678136.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+                                alt="اسپیکر">
+                            <h6>اسپیکر بلوتوثی قابل حمل</h6>
+                            <div>
+                                <span class="discount">۱۲٪</span>
+                                <span class="old-price">۲,۵۰۰,۰۰۰</span>
+                            </div>
+                            <div class="new-price">۲,۲۰۰,۰۰۰ تومان</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- فلش ها -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        new Swiper(".productSwiper", {
+
+            slidesPerView: 1,
+            spaceBetween: 0,
+
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev"
+            },
+            breakpoints: {
+                0: {
+                    slidesPerView: 1,
+                    spaceBetween: 0
+                },
+                576: {
+                    slidesPerView: 2
+                },
+                768: {
+                    slidesPerView: 3
+                },
+                992: {
+                    slidesPerView: 4
+                },
+                1200: {
+                    slidesPerView: 6
+                }
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

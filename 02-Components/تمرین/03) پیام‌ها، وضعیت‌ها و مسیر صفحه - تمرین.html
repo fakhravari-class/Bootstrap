@@ -1,8 +1,51 @@
-<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 3 — پیام‌ها، وضعیت‌ها و مسیر صفحه</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">پیام‌ها، وضعیت‌ها و مسیر صفحه</h1><p class="lead">پاسخ پرسش، پیام وضعیت و مسیر صفحه</p><section class="border rounded p-4 bg-body-tertiary"><nav aria-label="مسیر"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#">خانه</a></li><li class="breadcrumb-item active">چراغ</li></ol></nav><h2>چراغ آوا <span class="badge text-bg-success">موجود</span></h2><div class="alert alert-info">ارسال رایگان</div></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>مسیر صفحه و نشان موجودی برای کالا بسازید.</li><li>سه پرسش ارسال و ضمانت را در Accordion قرار دهید.</li><li>پیام خطای قابل‌بستن بسازید و پس از اصلاح فرم متنش را به‌روز کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;nav aria-label=&quot;مسیر صفحه&quot;&gt;
-  &lt;ol class=&quot;breadcrumb&quot;&gt;
-    &lt;li class=&quot;breadcrumb-item&quot;&gt;&lt;a href=&quot;/&quot;&gt;خانه&lt;/a&gt;&lt;/li&gt;
-    &lt;li class=&quot;breadcrumb-item active&quot; aria-current=&quot;page&quot;&gt;چراغ مطالعه&lt;/li&gt;
-  &lt;/ol&gt;
-&lt;/nav&gt;
-&lt;h2&gt;چراغ مطالعه &lt;span class=&quot;badge text-bg-success&quot;&gt;موجود&lt;/span&gt;&lt;/h2&gt;
-&lt;div class=&quot;alert alert-info&quot; role=&quot;status&quot;&gt;ارسال رایگان&lt;/div&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>جلسهٔ 3: پیام‌ها، وضعیت‌ها و مسیر صفحه | تمرین</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css">
+<style>body{font-family:Tahoma,sans-serif;line-height:1.9}pre{direction:ltr;text-align:left;unicode-bidi:isolate;overflow:auto;white-space:pre;font:14px/1.7 Consolas,monospace;background:#f3f6fa;color:#20354b;border:1px solid #d6e0ec;border-left:4px solid #2674e8;border-radius:.5rem;padding:1rem}.tag{color:#d63357}.kw,.attr{color:#7048c8}.str{color:#078344}</style></head>
+<body class="bg-body-tertiary"><main class="container py-4 py-md-5"><h1 class="h3">جلسهٔ 3: پیام‌ها، وضعیت‌ها و مسیر صفحه</h1><p class="text-body-secondary">Breadcrumb را نزدیک ابتدای محتوای اصلی می‌بینید تا مسیر خانه، محصولات و کالا روشن باشد. Badge یک وضعیت کوتاه کنار عنوان است و Alert پیام کامل‌تری مانند زمان ارسال را نشان می‌دهد. Accordion پاسخ‌های ارسال و ضمانت را زیر عنوان‌های قابل کلیک قرار می‌دهد. در تمرین، دکمهٔ تغییر وضعیت فقط موجودی نمونه را تغییر می‌دهد و اتصال واقعی به انبار ندارد؛ اگر کالا ناموجود باشد، دکمهٔ خرید نیز غیرفعال می‌شود.</p><section class="bg-body border rounded-3 p-4 shadow-sm" id="shop" aria-label="نمونهٔ فروشگاهی"><nav aria-label="مسیر صفحه"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#shop">فروشگاه</a></li><li class="breadcrumb-item active" aria-current="page">چراغ مطالعه</li></ol></nav><h2 class="h4">چراغ مطالعه <span id="stock" class="badge text-bg-success">موجود</span></h2><div class="alert alert-info">ارسال در دو روز کاری</div><div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" id="buy" type="button">افزودن به سبد</button><button class="btn btn-outline-secondary" id="stock-toggle" type="button">تغییر موجودی نمونه</button></div><p id="stock-message" class="mt-2" role="status">کالا آمادهٔ خرید است.</p><div class="accordion mt-3" id="faq"><div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#answer" aria-expanded="false" aria-controls="answer">زمان ارسال چقدر است؟</button></h3><div id="answer" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">سفارش نمونه طی دو روز کاری ارسال می‌شود.</div></div></div></div></section><section class="bg-body border rounded-3 p-4 mt-4"><h2 class="h5">چالش‌های تمرین</h2><ol class="vstack gap-2 mb-0"><li>مسیر صفحه و متن نشان موجودی را برای محصول دیگری تنظیم کنید.</li><li>یک پرسش دربارهٔ ضمانت به Accordion اضافه کنید.</li><li>زمان ناموجودشدن، دلیل غیرفعال‌شدن خرید را در متن توضیح دهید.</li></ol></section><section class="bg-body border rounded-3 p-4 mt-4"><h2 class="h5">راهنمای کد</h2><details><summary>کد HTML نمونه</summary><pre dir="ltr"><code><span class="tag">&lt;nav</span> aria-label=<span class="str">&quot;مسیر صفحه&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;ol</span> <span class="attr">class</span>=<span class="str">&quot;breadcrumb&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;li</span> <span class="attr">class</span>=<span class="str">&quot;breadcrumb-item&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="str">&quot;#shop&quot;</span><span class="tag">&gt;</span>فروشگاه<span class="tag">&lt;/a</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/li</span><span class="tag">&gt;</span>
+<span class="tag">&lt;li</span> <span class="attr">class</span>=<span class="str">&quot;breadcrumb-item active&quot;</span> aria-current=<span class="str">&quot;page&quot;</span><span class="tag">&gt;</span>چراغ مطالعه<span class="tag">&lt;/li</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/ol</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/nav</span><span class="tag">&gt;</span>
+<span class="tag">&lt;h2</span> <span class="attr">class</span>=<span class="str">&quot;h4&quot;</span><span class="tag">&gt;</span>چراغ مطالعه <span class="tag">&lt;span</span> <span class="attr">id</span>=<span class="str">&quot;stock&quot;</span> <span class="attr">class</span>=<span class="str">&quot;badge text-bg-success&quot;</span><span class="tag">&gt;</span>موجود<span class="tag">&lt;/span</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/h2</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;alert alert-info&quot;</span><span class="tag">&gt;</span>ارسال در دو روز کاری<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;d-flex gap-2 flex-wrap&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-primary&quot;</span> <span class="attr">id</span>=<span class="str">&quot;buy&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span><span class="tag">&gt;</span>افزودن به سبد<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-outline-secondary&quot;</span> <span class="attr">id</span>=<span class="str">&quot;stock-toggle&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span><span class="tag">&gt;</span>تغییر موجودی نمونه<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="str">&quot;stock-message&quot;</span> <span class="attr">class</span>=<span class="str">&quot;mt-2&quot;</span> role=<span class="str">&quot;status&quot;</span><span class="tag">&gt;</span>کالا آمادهٔ خرید است.<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;accordion mt-3&quot;</span> <span class="attr">id</span>=<span class="str">&quot;faq&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;accordion-item&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;h3</span> <span class="attr">class</span>=<span class="str">&quot;accordion-header&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;accordion-button collapsed&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> data-bs-toggle=<span class="str">&quot;collapse&quot;</span> data-bs-target=<span class="str">&quot;#answer&quot;</span> aria-expanded=<span class="str">&quot;false&quot;</span> aria-controls=<span class="str">&quot;answer&quot;</span><span class="tag">&gt;</span>زمان ارسال چقدر است؟<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/h3</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="str">&quot;answer&quot;</span> <span class="attr">class</span>=<span class="str">&quot;accordion-collapse collapse&quot;</span> data-bs-parent=<span class="str">&quot;#faq&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;accordion-body&quot;</span><span class="tag">&gt;</span>سفارش نمونه طی دو روز کاری ارسال می‌شود.<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></code></pre></details><details><summary>کد JavaScript نمونه</summary><pre dir="ltr"><code><span class="kw">let</span> available = <span class="kw">true</span>;
+document.querySelector(<span class="str">&quot;#stock-toggle&quot;</span>).addEventListener(<span class="str">&quot;click&quot;</span>, () =<span class="tag">&gt;</span> {
+  available = !available;
+  <span class="kw">const</span> badge = document.querySelector(<span class="str">&quot;#stock&quot;</span>);
+  badge.textContent = available ? <span class="str">&quot;موجود&quot;</span> : <span class="str">&quot;ناموجود&quot;</span>;
+  badge.classList.toggle(<span class="str">&quot;text-bg-success&quot;</span>, available);
+  badge.classList.toggle(<span class="str">&quot;text-bg-secondary&quot;</span>, !available);
+  document.querySelector(<span class="str">&quot;#buy&quot;</span>).disabled = !available;
+  document.querySelector(<span class="str">&quot;#stock-message&quot;</span>).textContent = available ? <span class="str">&quot;کالا آمادهٔ خرید است.&quot;</span> : <span class="str">&quot;این کالا فعلاً موجود نیست.&quot;</span>;
+});</code></pre></details></section></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>
+let available = true;
+document.querySelector("#stock-toggle").addEventListener("click", () => {
+  available = !available;
+  const badge = document.querySelector("#stock");
+  badge.textContent = available ? "موجود" : "ناموجود";
+  badge.classList.toggle("text-bg-success", available);
+  badge.classList.toggle("text-bg-secondary", !available);
+  document.querySelector("#buy").disabled = !available;
+  document.querySelector("#stock-message").textContent = available ? "کالا آمادهٔ خرید است." : "این کالا فعلاً موجود نیست.";
+});
+</script></body></html>

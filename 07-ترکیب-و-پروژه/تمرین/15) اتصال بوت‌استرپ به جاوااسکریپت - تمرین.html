@@ -1,8 +1,55 @@
-<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 15 — اتصال بوت‌استرپ به جاوااسکریپت</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">اتصال بوت‌استرپ به جاوااسکریپت</h1><p class="lead">اتصال کنش کاربر به رفتار و state رابط</p><section class="border rounded p-4 bg-body-tertiary"><button id="add" class="btn btn-primary">افزودن <span id="count" class="badge text-bg-light">0</span></button></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>افزودن کالا تعداد سبد را زیاد کند.</li><li>تغییر تعداد، مبلغ کل و Toast را هماهنگ کند.</li><li>چرخهٔ بازشدن Offcanvas را ثبت کنید و درج HTML ناامن را حذف کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>const count = document.querySelector(&quot;#cartCount&quot;);
-const toast = bootstrap.Toast.getOrCreateInstance(document.querySelector(&quot;#cartToast&quot;));
-document.querySelectorAll(&quot;[data-add]&quot;).forEach((button) =&gt; {
-  button.addEventListener(&quot;click&quot;, () =&gt; {
-    count.textContent = String(Number(count.textContent) + 1);
-    toast.show();
-  });
-});</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>add.onclick=()=>count.textContent=Number(count.textContent)+1</script></body></html>
+<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 15 — اتصال بوت‌استرپ به جاوااسکریپت</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"><style>
+pre code .syntax-tag { color: #c7254e; }
+pre code .syntax-string { color: #087443; }
+pre code .syntax-keyword { color: #7040c9; font-weight: 600; }
+pre code .syntax-comment { color: #657689; }
+</style></head><body><main class="container py-4"><h1 class="h3">اتصال بوت‌استرپ به جاوااسکریپت</h1><p class="lead">اتصال کنش کاربر به رفتار و state رابط</p><section class="border rounded p-4 bg-body-tertiary">
+<button id="add" class="btn btn-primary" type="button">افزودن</button>
+<span id="count" class="badge text-bg-primary">0</span>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="notice" class="toast" role="status" aria-live="polite">
+    <div class="toast-body">به سبد نمونه اضافه شد.</div>
+  </div>
+</div>
+</section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>افزودن کالا تعداد سبد را زیاد کند.</li><li>تغییر تعداد، مبلغ کل و Toast را هماهنگ کند.</li><li>چرخهٔ بازشدن Offcanvas را ثبت کنید و درج HTML ناامن را حذف کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;button id=&quot;add&quot; class=&quot;btn btn-primary&quot; type=&quot;button&quot;&gt;افزودن&lt;/button&gt;
+&lt;span id=&quot;count&quot; class=&quot;badge text-bg-primary&quot;&gt;0&lt;/span&gt;
+&lt;div class=&quot;toast-container position-fixed bottom-0 end-0 p-3&quot;&gt;
+  &lt;div id=&quot;notice&quot; class=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;div class=&quot;toast-body&quot;&gt;به سبد نمونه اضافه شد.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+let count = 0;
+const toast = bootstrap.Toast.getOrCreateInstance(document.querySelector(&quot;#notice&quot;));
+document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  document.querySelector(&quot;#count&quot;).textContent = ++count;
+  toast.show();
+});
+&lt;/script&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>
+let count = 0;
+const toast = bootstrap.Toast.getOrCreateInstance(document.querySelector("#notice"));
+document.querySelector("#add").addEventListener("click", () => {
+  document.querySelector("#count").textContent = ++count;
+  toast.show();
+});
+</script><script>
+document.querySelectorAll("pre code").forEach((code) => {
+  const source = code.textContent;
+  const pattern = /<!--[\s\S]*?-->|<\/?[a-z][\w-]*|\/?>|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:const|let|function|return|if|else|new|true|false)\b/gim;
+  const fragment = document.createDocumentFragment();
+  let position = 0;
+  for (const match of source.matchAll(pattern)) {
+    fragment.append(document.createTextNode(source.slice(position, match.index)));
+    const token = document.createElement("span");
+    token.textContent = match[0];
+    token.className = match[0].startsWith("<!--") ? "syntax-comment" :
+      /^["']/.test(match[0]) ? "syntax-string" :
+      /^</.test(match[0]) || /^(?:>|\/>)$/.test(match[0]) ? "syntax-tag" : "syntax-keyword";
+    fragment.append(token);
+    position = match.index + match[0].length;
+  }
+  fragment.append(document.createTextNode(source.slice(position)));
+  code.replaceChildren(fragment);
+});
+</script></body></html>

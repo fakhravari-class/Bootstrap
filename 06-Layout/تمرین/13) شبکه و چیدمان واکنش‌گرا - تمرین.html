@@ -1,7 +1,49 @@
-<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 13 — شبکه و چیدمان واکنش‌گرا</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">شبکه و چیدمان واکنش‌گرا</h1><p class="lead">چیدمان موبایل‌محور از ظرف تا شبکهٔ محصولات</p><section class="border rounded p-4 bg-body-tertiary"><div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3"><div class="col"><div class="card p-3">چراغ</div></div><div class="col"><div class="card p-3">پایه</div></div></div></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>سه کارت را در موبایل تک‌ستونه و از sm دو‌ستونه کنید.</li><li>فیلتر را بالای محصولات در موبایل و کنار آن‌ها در دسکتاپ بچینید.</li><li>در عرض‌های 320، 768 و 1280 شکست محتوا را پیدا و breakpointها را اصلاح کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row g-3&quot;&gt;
-  &lt;aside class=&quot;col-12 col-lg-3&quot;&gt;فیلتر&lt;/aside&gt;
-  &lt;main class=&quot;col-12 col-lg-9&quot;&gt;&lt;div class=&quot;row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3&quot;&gt;
-    &lt;article class=&quot;col&quot;&gt;&lt;div class=&quot;card p-3&quot;&gt;چراغ&lt;/div&gt;&lt;/article&gt;
-    &lt;article class=&quot;col&quot;&gt;&lt;div class=&quot;card p-3&quot;&gt;پایه&lt;/div&gt;&lt;/article&gt;
-  &lt;/div&gt;&lt;/main&gt;
-&lt;/div&gt;&lt;/div&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script></script></body></html>
+<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 13 — شبکه و چیدمان واکنش‌گرا</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"><style>
+pre code .syntax-tag { color: #c7254e; }
+pre code .syntax-string { color: #087443; }
+pre code .syntax-keyword { color: #7040c9; font-weight: 600; }
+pre code .syntax-comment { color: #657689; }
+</style></head><body><main class="container py-4"><h1 class="h3">شبکه و چیدمان واکنش‌گرا</h1><p class="lead">چیدمان موبایل‌محور از ظرف تا شبکهٔ محصولات</p><section class="border rounded p-4 bg-body-tertiary">
+<div id="products" class="row g-3">
+  <div class="col-12 col-md-6"><article class="card p-3">چراغ</article></div>
+</div>
+<button id="add" class="btn btn-primary mt-3" type="button">افزودن محصول نمونه</button>
+</section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>سه کارت را در موبایل تک‌ستونه و از sm دو‌ستونه کنید.</li><li>فیلتر را بالای محصولات در موبایل و کنار آن‌ها در دسکتاپ بچینید.</li><li>در عرض‌های 320، 768 و 1280 شکست محتوا را پیدا و breakpointها را اصلاح کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;div id=&quot;products&quot; class=&quot;row g-3&quot;&gt;
+  &lt;div class=&quot;col-12 col-md-6&quot;&gt;&lt;article class=&quot;card p-3&quot;&gt;چراغ&lt;/article&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;button id=&quot;add&quot; class=&quot;btn btn-primary mt-3&quot; type=&quot;button&quot;&gt;افزودن محصول نمونه&lt;/button&gt;
+
+&lt;script&gt;
+document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  const column = document.createElement(&quot;div&quot;); column.className = &quot;col-12 col-md-6&quot;;
+  const card = document.createElement(&quot;article&quot;); card.className = &quot;card p-3&quot;;
+  card.textContent = &quot;پایهٔ لپ‌تاپ&quot;; column.append(card);
+  document.querySelector(&quot;#products&quot;).append(column);
+});
+&lt;/script&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>
+document.querySelector("#add").addEventListener("click", () => {
+  const column = document.createElement("div"); column.className = "col-12 col-md-6";
+  const card = document.createElement("article"); card.className = "card p-3";
+  card.textContent = "پایهٔ لپ‌تاپ"; column.append(card);
+  document.querySelector("#products").append(column);
+});
+</script><script>
+document.querySelectorAll("pre code").forEach((code) => {
+  const source = code.textContent;
+  const pattern = /<!--[\s\S]*?-->|<\/?[a-z][\w-]*|\/?>|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:const|let|function|return|if|else|new|true|false)\b/gim;
+  const fragment = document.createDocumentFragment();
+  let position = 0;
+  for (const match of source.matchAll(pattern)) {
+    fragment.append(document.createTextNode(source.slice(position, match.index)));
+    const token = document.createElement("span");
+    token.textContent = match[0];
+    token.className = match[0].startsWith("<!--") ? "syntax-comment" :
+      /^["']/.test(match[0]) ? "syntax-string" :
+      /^</.test(match[0]) || /^(?:>|\/>)$/.test(match[0]) ? "syntax-tag" : "syntax-keyword";
+    fragment.append(token);
+    position = match.index + match[0].length;
+  }
+  fragment.append(document.createTextNode(source.slice(position)));
+  code.replaceChildren(fragment);
+});
+</script></body></html>

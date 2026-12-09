@@ -1,6 +1,44 @@
-<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 4 — دکمه‌ها و محتوای بازشونده</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">دکمه‌ها و محتوای بازشونده</h1><p class="lead">کنش روشن و نمایش جزئیات در زمان نیاز</p><section class="border rounded p-4 bg-body-tertiary"><div class="btn-group" role="group" aria-label="فیلتر"><button class="btn btn-outline-primary">همه</button><button class="btn btn-outline-primary">موجود</button></div><button class="btn btn-primary mt-3" data-bs-toggle="collapse" data-bs-target="#info">جزئیات ارسال</button><div id="info" class="collapse">ارسال رایگان بالای دو میلیون</div></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>کنش خرید را از لینک جزئیات کالا جدا کنید.</li><li>گروه فیلتر همه/موجود/تخفیف‌دار بسازید و انتخاب فعال را نشان دهید.</li><li>Collapse را با صفحه‌کلید آزمایش و وضعیت aria-expanded را هماهنگ کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;div class=&quot;btn-group&quot; role=&quot;group&quot; aria-label=&quot;مرتب‌سازی&quot;&gt;
-  &lt;button class=&quot;btn btn-outline-primary&quot; type=&quot;button&quot;&gt;پرفروش&lt;/button&gt;
-  &lt;button class=&quot;btn btn-outline-primary&quot; type=&quot;button&quot;&gt;ارزان‌ترین&lt;/button&gt;
-&lt;/div&gt;
-&lt;button class=&quot;btn btn-primary&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#delivery&quot;&gt;جزئیات ارسال&lt;/button&gt;
-&lt;div id=&quot;delivery&quot; class=&quot;collapse mt-2&quot;&gt;تحویل روز کاری بعد&lt;/div&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl" data-bs-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>جلسهٔ 4: دکمه‌ها و محتوای بازشونده | تمرین</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css">
+<style>body{font-family:Tahoma,sans-serif;line-height:1.9}pre{direction:ltr;text-align:left;unicode-bidi:isolate;overflow:auto;white-space:pre;font:14px/1.7 Consolas,monospace;background:#f3f6fa;color:#20354b;border:1px solid #d6e0ec;border-left:4px solid #2674e8;border-radius:.5rem;padding:1rem}.tag{color:#d63357}.kw,.attr{color:#7048c8}.str{color:#078344}</style></head>
+<body class="bg-body-tertiary"><main class="container py-4 py-md-5"><h1 class="h3">جلسهٔ 4: دکمه‌ها و محتوای بازشونده</h1><p class="text-body-secondary">یک دکمه برای اجرای کاری در صفحه است و پیوند برای رفتن به مقصدی مشخص. در تمرین، انتخاب گزینه‌های گروه، وضعیت فیلتر نمونه را عوض می‌کند و دکمهٔ جزئیات از Collapse برای بازکردن متن ارسال کمک می‌گیرد. شناسهٔ مقصد باید دقیقاً با data-bs-target یکسان باشد. bundle را قبل از کد شخصی بارگذاری کنید تا رفتار Collapse و رویدادهای آن در دسترس باشند.</p><section class="bg-body border rounded-3 p-4 shadow-sm" id="shop" aria-label="نمونهٔ فروشگاهی"><div class="btn-group" role="group" aria-label="فیلتر کالا"><button class="btn btn-primary filter" type="button" data-filter="همه" aria-pressed="true">همه</button><button class="btn btn-outline-primary filter" type="button" data-filter="موجود" aria-pressed="false">موجود</button></div><p class="mt-3" id="filter-status" role="status">فیلتر فعلی: همه</p><button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#delivery" aria-expanded="false" aria-controls="delivery">جزئیات ارسال</button><div class="collapse mt-2" id="delivery"><div class="card card-body">ارسال نمونه طی دو روز کاری انجام می‌شود.</div></div><p class="mt-2 mb-0" id="delivery-status" role="status"></p></section><section class="bg-body border rounded-3 p-4 mt-4"><h2 class="h5">چالش‌های تمرین</h2><ol class="vstack gap-2 mb-0"><li>یک فیلتر دیگر به گروه دکمه‌ها اضافه کنید.</li><li>پیام نتیجهٔ هر فیلتر را تغییر دهید.</li><li>پس از باز و بسته‌شدن Collapse متن وضعیت جداگانه نشان دهید.</li></ol></section><section class="bg-body border rounded-3 p-4 mt-4"><h2 class="h5">راهنمای کد</h2><details><summary>کد HTML نمونه</summary><pre dir="ltr"><code><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;btn-group&quot;</span> role=<span class="str">&quot;group&quot;</span> aria-label=<span class="str">&quot;فیلتر کالا&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-primary filter&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> data-filter=<span class="str">&quot;همه&quot;</span> aria-pressed=<span class="str">&quot;true&quot;</span><span class="tag">&gt;</span>همه<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-outline-primary filter&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> data-filter=<span class="str">&quot;موجود&quot;</span> aria-pressed=<span class="str">&quot;false&quot;</span><span class="tag">&gt;</span>موجود<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="str">&quot;mt-3&quot;</span> <span class="attr">id</span>=<span class="str">&quot;filter-status&quot;</span> role=<span class="str">&quot;status&quot;</span><span class="tag">&gt;</span>فیلتر فعلی: همه<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">&quot;btn btn-outline-secondary&quot;</span> <span class="attr">type</span>=<span class="str">&quot;button&quot;</span> data-bs-toggle=<span class="str">&quot;collapse&quot;</span> data-bs-target=<span class="str">&quot;#delivery&quot;</span> aria-expanded=<span class="str">&quot;false&quot;</span> aria-controls=<span class="str">&quot;delivery&quot;</span><span class="tag">&gt;</span>جزئیات ارسال<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;collapse mt-2&quot;</span> <span class="attr">id</span>=<span class="str">&quot;delivery&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">&quot;card card-body&quot;</span><span class="tag">&gt;</span>ارسال نمونه طی دو روز کاری انجام می‌شود.<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="str">&quot;mt-2 mb-0&quot;</span> <span class="attr">id</span>=<span class="str">&quot;delivery-status&quot;</span> role=<span class="str">&quot;status&quot;</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/p</span><span class="tag">&gt;</span></code></pre></details><details><summary>کد JavaScript نمونه</summary><pre dir="ltr"><code>document.querySelectorAll(<span class="str">&quot;.filter&quot;</span>).forEach((button) =<span class="tag">&gt;</span> {
+  button.addEventListener(<span class="str">&quot;click&quot;</span>, () =<span class="tag">&gt;</span> {
+    document.querySelectorAll(<span class="str">&quot;.filter&quot;</span>).forEach((item) =<span class="tag">&gt;</span> {
+      <span class="kw">const</span> selected = item === button;
+      item.classList.toggle(<span class="str">&quot;btn-primary&quot;</span>, selected);
+      item.classList.toggle(<span class="str">&quot;btn-outline-primary&quot;</span>, !selected);
+      item.setAttribute(<span class="str">&quot;aria-pressed&quot;</span>, String(selected));
+    });
+    document.querySelector(<span class="str">&quot;#filter-status&quot;</span>).textContent = `فیلتر فعلی: ${button.dataset.filter}`;
+  });
+});
+<span class="kw">const</span> delivery = document.querySelector(<span class="str">&quot;#delivery&quot;</span>);
+delivery.addEventListener(<span class="str">&quot;shown.bs.collapse&quot;</span>, () =<span class="tag">&gt;</span> { document.querySelector(<span class="str">&quot;#delivery-status&quot;</span>).textContent = <span class="str">&quot;جزئیات ارسال باز است.&quot;</span>; });
+delivery.addEventListener(<span class="str">&quot;hidden.bs.collapse&quot;</span>, () =<span class="tag">&gt;</span> { document.querySelector(<span class="str">&quot;#delivery-status&quot;</span>).textContent = <span class="str">&quot;جزئیات ارسال بسته شد.&quot;</span>; });</code></pre></details></section></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>
+document.querySelectorAll(".filter").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("btn-primary", selected);
+      item.classList.toggle("btn-outline-primary", !selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    document.querySelector("#filter-status").textContent = `فیلتر فعلی: ${button.dataset.filter}`;
+  });
+});
+const delivery = document.querySelector("#delivery");
+delivery.addEventListener("shown.bs.collapse", () => { document.querySelector("#delivery-status").textContent = "جزئیات ارسال باز است."; });
+delivery.addEventListener("hidden.bs.collapse", () => { document.querySelector("#delivery-status").textContent = "جزئیات ارسال بسته شد."; });
+</script></body></html>

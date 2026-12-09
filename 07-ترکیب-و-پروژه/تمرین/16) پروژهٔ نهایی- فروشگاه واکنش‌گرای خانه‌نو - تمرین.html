@@ -1,9 +1,61 @@
-<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 16 — پروژهٔ نهایی: فروشگاه واکنش‌گرای خانه‌نو</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">پروژهٔ نهایی: فروشگاه واکنش‌گرای خانه‌نو</h1><p class="lead">یکپارچه‌کردن کاتالوگ، سبد و ثبت سفارش</p><section class="border rounded p-4 bg-body-tertiary"><section class="row row-cols-1 row-cols-md-2 g-3"><div class="col"><article class="card p-3"><h2 class="h5">چراغ آوا</h2><button class="btn btn-primary" data-add>افزودن</button></article></div></section></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>کاتالوگ کارت‌ها را با تصویر، قیمت و افزودن به سبد بسازید.</li><li>جست‌وجو و فیلتر را به دادهٔ نمونه وصل کنید و تعداد نتیجه‌ها را نشان دهید.</li><li>سبد، اعتبارسنجی سفارش، حالت خالی و خطا را کامل کنید و در موبایل و صفحه‌کلید آزمایش کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;main class=&quot;container py-4&quot;&gt;
-  &lt;header class=&quot;d-flex justify-content-between align-items-center&quot;&gt;
-    &lt;h1 class=&quot;h3&quot;&gt;خانه‌نو&lt;/h1&gt;
-    &lt;button class=&quot;btn btn-primary&quot; data-bs-toggle=&quot;offcanvas&quot; data-bs-target=&quot;#cart&quot;&gt;سبد خرید&lt;/button&gt;
-  &lt;/header&gt;
-  &lt;label for=&quot;search&quot; class=&quot;form-label mt-3&quot;&gt;جست‌وجوی محصول&lt;/label&gt;
-  &lt;input id=&quot;search&quot; class=&quot;form-control&quot; type=&quot;search&quot;&gt;
-  &lt;section class=&quot;row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mt-2&quot; id=&quot;products&quot;&gt;&lt;/section&gt;
-&lt;/main&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>alert("به سبد اضافه شد"))</script></body></html>
+<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 16 — پروژهٔ نهایی: فروشگاه واکنش‌گرای خانه‌نو</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"><style>
+pre code .syntax-tag { color: #c7254e; }
+pre code .syntax-string { color: #087443; }
+pre code .syntax-keyword { color: #7040c9; font-weight: 600; }
+pre code .syntax-comment { color: #657689; }
+</style></head><body><main class="container py-4"><h1 class="h3">پروژهٔ نهایی: فروشگاه واکنش‌گرای خانه‌نو</h1><p class="lead">یکپارچه‌کردن کاتالوگ، سبد و ثبت سفارش</p><section class="border rounded p-4 bg-body-tertiary">
+<label class="form-label" for="search">جست‌وجوی محصول</label>
+<input class="form-control" id="search" type="search">
+<ul class="list-group mt-3" id="results"></ul>
+<p id="empty" class="mt-3" role="status"></p>
+</section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>کاتالوگ کارت‌ها را با تصویر، قیمت و افزودن به سبد بسازید.</li><li>جست‌وجو و فیلتر را به دادهٔ نمونه وصل کنید و تعداد نتیجه‌ها را نشان دهید.</li><li>سبد، اعتبارسنجی سفارش، حالت خالی و خطا را کامل کنید و در موبایل و صفحه‌کلید آزمایش کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;label class=&quot;form-label&quot; for=&quot;search&quot;&gt;جست‌وجوی محصول&lt;/label&gt;
+&lt;input class=&quot;form-control&quot; id=&quot;search&quot; type=&quot;search&quot;&gt;
+&lt;ul class=&quot;list-group mt-3&quot; id=&quot;results&quot;&gt;&lt;/ul&gt;
+&lt;p id=&quot;empty&quot; class=&quot;mt-3&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+const products = [&quot;چراغ مطالعه&quot;, &quot;پایهٔ لپ‌تاپ&quot;, &quot;چراغ آوا&quot;];
+const search = document.querySelector(&quot;#search&quot;);
+function render() {
+  const list = document.querySelector(&quot;#results&quot;); list.replaceChildren();
+  const matches = products.filter((name) =&gt; name.includes(search.value.trim()));
+  matches.forEach((name) =&gt; {
+    const item = document.createElement(&quot;li&quot;); item.className = &quot;list-group-item&quot;;
+    item.textContent = name; list.append(item);
+  });
+  document.querySelector(&quot;#empty&quot;).textContent = matches.length ? &quot;&quot; : &quot;محصولی پیدا نشد.&quot;;
+}
+search.addEventListener(&quot;input&quot;, render); render();
+&lt;/script&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>
+const products = ["چراغ مطالعه", "پایهٔ لپ‌تاپ", "چراغ آوا"];
+const search = document.querySelector("#search");
+function render() {
+  const list = document.querySelector("#results"); list.replaceChildren();
+  const matches = products.filter((name) => name.includes(search.value.trim()));
+  matches.forEach((name) => {
+    const item = document.createElement("li"); item.className = "list-group-item";
+    item.textContent = name; list.append(item);
+  });
+  document.querySelector("#empty").textContent = matches.length ? "" : "محصولی پیدا نشد.";
+}
+search.addEventListener("input", render); render();
+</script><script>
+document.querySelectorAll("pre code").forEach((code) => {
+  const source = code.textContent;
+  const pattern = /<!--[\s\S]*?-->|<\/?[a-z][\w-]*|\/?>|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:const|let|function|return|if|else|new|true|false)\b/gim;
+  const fragment = document.createDocumentFragment();
+  let position = 0;
+  for (const match of source.matchAll(pattern)) {
+    fragment.append(document.createTextNode(source.slice(position, match.index)));
+    const token = document.createElement("span");
+    token.textContent = match[0];
+    token.className = match[0].startsWith("<!--") ? "syntax-comment" :
+      /^["']/.test(match[0]) ? "syntax-string" :
+      /^</.test(match[0]) || /^(?:>|\/>)$/.test(match[0]) ? "syntax-tag" : "syntax-keyword";
+    fragment.append(token);
+    position = match.index + match[0].length;
+  }
+  fragment.append(document.createTextNode(source.slice(position)));
+  code.replaceChildren(fragment);
+});
+</script></body></html>

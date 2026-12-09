@@ -1,11 +1,71 @@
-<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 11 — متن، تصویر و جدول</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">متن، تصویر و جدول</h1><p class="lead">خوانایی متن، تصویر واکنش‌گرا و جدول قابل استفاده</p><section class="border rounded p-4 bg-body-tertiary"><figure class="figure"><img class="figure-img img-fluid rounded" src="https://picsum.photos/800/450" alt="چراغ مطالعه روی میز چوبی"><figcaption class="figure-caption">مدل آوا در فضای کار</figcaption></figure></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>تصویر محصول با alt مناسب بسازید.</li><li>جدول مقایسهٔ سه کالا با caption و سرستون ایجاد کنید.</li><li>عنوان‌های صفحه را از نظر ترتیب معنایی و altهای غیرضروری بازبینی کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;figure class=&quot;figure&quot;&gt;
-  &lt;img src=&quot;lamp.jpg&quot; class=&quot;figure-img img-fluid rounded&quot; alt=&quot;چراغ مطالعهٔ مشکی کنار دفتر&quot;&gt;
-  &lt;figcaption class=&quot;figure-caption&quot;&gt;چراغ آوا با پایهٔ قابل تنظیم&lt;/figcaption&gt;
+<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 11 — متن، تصویر و جدول</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"><style>
+pre code .syntax-tag { color: #c7254e; }
+pre code .syntax-string { color: #087443; }
+pre code .syntax-keyword { color: #7040c9; font-weight: 600; }
+pre code .syntax-comment { color: #657689; }
+</style></head><body><main class="container py-4"><h1 class="h3">متن، تصویر و جدول</h1><p class="lead">خوانایی متن، تصویر واکنش‌گرا و جدول قابل استفاده</p><section class="border rounded p-4 bg-body-tertiary">
+<figure class="figure">
+  <img src="چراغ.svg" class="figure-img img-fluid rounded" alt="تصویر چراغ مطالعه با پایهٔ قابل تنظیم">
+  <figcaption class="figure-caption">چراغ آوا در فضای کار</figcaption>
+</figure>
+<h2 class="h5">مشخصات چراغ آوا</h2>
+<div class="table-responsive">
+  <table class="table table-striped">
+    <caption>مشخصات محصول</caption>
+    <thead><tr><th scope="col">ویژگی</th><th scope="col">مقدار</th></tr></thead>
+    <tbody id="specs"><tr><th scope="row">رنگ</th><td>مشکی</td></tr></tbody>
+  </table>
+</div>
+<button id="add-spec" class="btn btn-primary" type="button">افزودن ویژگی نمونه</button>
+</section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>تصویر محصول با alt مناسب بسازید.</li><li>جدول مقایسهٔ سه کالا با caption و سرستون ایجاد کنید.</li><li>عنوان‌های صفحه را از نظر ترتیب معنایی و altهای غیرضروری بازبینی کنید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;figure class=&quot;figure&quot;&gt;
+  &lt;img src=&quot;چراغ.svg&quot; class=&quot;figure-img img-fluid rounded&quot; alt=&quot;تصویر چراغ مطالعه با پایهٔ قابل تنظیم&quot;&gt;
+  &lt;figcaption class=&quot;figure-caption&quot;&gt;چراغ آوا در فضای کار&lt;/figcaption&gt;
 &lt;/figure&gt;
+&lt;h2 class=&quot;h5&quot;&gt;مشخصات چراغ آوا&lt;/h2&gt;
 &lt;div class=&quot;table-responsive&quot;&gt;
   &lt;table class=&quot;table table-striped&quot;&gt;
-    &lt;caption&gt;مقایسهٔ روش ارسال&lt;/caption&gt;
-    &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;روش&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;زمان&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-    &lt;tbody&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;معمولی&lt;/th&gt;&lt;td&gt;۲ تا ۳ روز&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+    &lt;caption&gt;مشخصات محصول&lt;/caption&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;ویژگی&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;مقدار&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody id=&quot;specs&quot;&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;رنگ&lt;/th&gt;&lt;td&gt;مشکی&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
   &lt;/table&gt;
-&lt;/div&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script></script></body></html>
+&lt;/div&gt;
+&lt;button id=&quot;add-spec&quot; class=&quot;btn btn-primary&quot; type=&quot;button&quot;&gt;افزودن ویژگی نمونه&lt;/button&gt;
+
+&lt;script&gt;
+document.querySelector(&quot;#add-spec&quot;).addEventListener(&quot;click&quot;, (event) =&gt; {
+  const row = document.createElement(&quot;tr&quot;);
+  const label = document.createElement(&quot;th&quot;);
+  label.scope = &quot;row&quot;; label.textContent = &quot;ارتفاع&quot;;
+  const value = document.createElement(&quot;td&quot;); value.textContent = &quot;۴۰ سانتی‌متر&quot;;
+  row.append(label, value); document.querySelector(&quot;#specs&quot;).append(row);
+  event.currentTarget.disabled = true;
+});
+&lt;/script&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>
+document.querySelector("#add-spec").addEventListener("click", (event) => {
+  const row = document.createElement("tr");
+  const label = document.createElement("th");
+  label.scope = "row"; label.textContent = "ارتفاع";
+  const value = document.createElement("td"); value.textContent = "۴۰ سانتی‌متر";
+  row.append(label, value); document.querySelector("#specs").append(row);
+  event.currentTarget.disabled = true;
+});
+</script><script>
+document.querySelectorAll("pre code").forEach((code) => {
+  const source = code.textContent;
+  const pattern = /<!--[\s\S]*?-->|<\/?[a-z][\w-]*|\/?>|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:const|let|function|return|if|else|new|true|false)\b/gim;
+  const fragment = document.createDocumentFragment();
+  let position = 0;
+  for (const match of source.matchAll(pattern)) {
+    fragment.append(document.createTextNode(source.slice(position, match.index)));
+    const token = document.createElement("span");
+    token.textContent = match[0];
+    token.className = match[0].startsWith("<!--") ? "syntax-comment" :
+      /^["']/.test(match[0]) ? "syntax-string" :
+      /^</.test(match[0]) || /^(?:>|\/>)$/.test(match[0]) ? "syntax-tag" : "syntax-keyword";
+    fragment.append(token);
+    position = match.index + match[0].length;
+  }
+  fragment.append(document.createTextNode(source.slice(position)));
+  code.replaceChildren(fragment);
+});
+</script></body></html>

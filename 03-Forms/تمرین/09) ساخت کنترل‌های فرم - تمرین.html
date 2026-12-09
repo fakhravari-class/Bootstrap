@@ -1,8 +1,61 @@
-<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 9 — ساخت کنترل‌های فرم</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"></head><body><main class="container py-4"><h1 class="h3">ساخت کنترل‌های فرم</h1><p class="lead">از برچسب تا انتخاب و ورودی ترکیبی</p><section class="border rounded p-4 bg-body-tertiary"><label for="email" class="form-label">ایمیل</label><input id="email" class="form-control" type="email"><label for="delivery" class="form-label mt-3">روش ارسال</label><select id="delivery" class="form-select"><option>معمولی</option><option>فوری</option></select></section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>فرم ایمیل با label و aria-describedby بسازید.</li><li>انتخاب روش ارسال را با Radio و بسته‌بندی را با checkbox نشان دهید.</li><li>Input group کد تخفیف و Range میزان نور بسازید؛ مقدار Range را زنده نمایش دهید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;label for=&quot;email&quot; class=&quot;form-label&quot;&gt;ایمیل رسید&lt;/label&gt;
-&lt;input id=&quot;email&quot; class=&quot;form-control&quot; type=&quot;email&quot; required&gt;
+<!doctype html><html lang="fa" dir="rtl" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تمرین 9 — ساخت کنترل‌های فرم</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet"><style>
+pre code .syntax-tag { color: #c7254e; }
+pre code .syntax-string { color: #087443; }
+pre code .syntax-keyword { color: #7040c9; font-weight: 600; }
+pre code .syntax-comment { color: #657689; }
+</style></head><body><main class="container py-4"><h1 class="h3">ساخت کنترل‌های فرم</h1><p class="lead">از برچسب تا انتخاب و ورودی ترکیبی</p><section class="border rounded p-4 bg-body-tertiary">
+<label for="email" class="form-label">ایمیل رسید</label>
+<input id="email" class="form-control" type="email">
+<label for="delivery" class="form-label mt-3">روش ارسال</label>
+<select id="delivery" class="form-select">
+  <option value="معمولی">معمولی</option>
+  <option value="فوری">فوری</option>
+</select>
+<div class="form-check form-switch mt-3">
+  <input id="gift" class="form-check-input" type="checkbox" role="switch">
+  <label for="gift" class="form-check-label">بسته‌بندی هدیه</label>
+</div>
+<p id="summary" class="mt-3" role="status">روش ارسال: معمولی</p>
+</section><h2 class="h5 mt-4">چالش‌های تمرین</h2><ol class="vstack gap-2"><li>فرم ایمیل با label و aria-describedby بسازید.</li><li>انتخاب روش ارسال را با Radio و بسته‌بندی را با checkbox نشان دهید.</li><li>Input group کد تخفیف و Range میزان نور بسازید؛ مقدار Range را زنده نمایش دهید.</li></ol><details class="mt-4"><summary>دیدن کد نمونه</summary><pre class="bg-body-tertiary border rounded p-3 mt-2" dir="ltr" style="direction:ltr; text-align:left !important; unicode-bidi:isolate; overflow-x:auto; line-height:1.5; font-size:0.95rem"><code>&lt;label for=&quot;email&quot; class=&quot;form-label&quot;&gt;ایمیل رسید&lt;/label&gt;
+&lt;input id=&quot;email&quot; class=&quot;form-control&quot; type=&quot;email&quot;&gt;
 &lt;label for=&quot;delivery&quot; class=&quot;form-label mt-3&quot;&gt;روش ارسال&lt;/label&gt;
-&lt;select id=&quot;delivery&quot; class=&quot;form-select&quot;&gt;&lt;option&gt;معمولی&lt;/option&gt;&lt;option&gt;فوری&lt;/option&gt;&lt;/select&gt;
+&lt;select id=&quot;delivery&quot; class=&quot;form-select&quot;&gt;
+  &lt;option value=&quot;معمولی&quot;&gt;معمولی&lt;/option&gt;
+  &lt;option value=&quot;فوری&quot;&gt;فوری&lt;/option&gt;
+&lt;/select&gt;
 &lt;div class=&quot;form-check form-switch mt-3&quot;&gt;
-  &lt;input class=&quot;form-check-input&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; id=&quot;gift&quot;&gt;
-  &lt;label class=&quot;form-check-label&quot; for=&quot;gift&quot;&gt;بسته‌بندی هدیه&lt;/label&gt;
-&lt;/div&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script></script></body></html>
+  &lt;input id=&quot;gift&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;
+  &lt;label for=&quot;gift&quot; class=&quot;form-check-label&quot;&gt;بسته‌بندی هدیه&lt;/label&gt;
+&lt;/div&gt;
+&lt;p id=&quot;summary&quot; class=&quot;mt-3&quot; role=&quot;status&quot;&gt;روش ارسال: معمولی&lt;/p&gt;
+
+&lt;script&gt;
+const delivery = document.querySelector(&quot;#delivery&quot;);
+delivery.addEventListener(&quot;change&quot;, () =&gt; {
+  document.querySelector(&quot;#summary&quot;).textContent = `روش ارسال: ${delivery.value}`;
+});
+&lt;/script&gt;</code></pre></details></main><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script><script>
+const delivery = document.querySelector("#delivery");
+delivery.addEventListener("change", () => {
+  document.querySelector("#summary").textContent = `روش ارسال: ${delivery.value}`;
+});
+</script><script>
+document.querySelectorAll("pre code").forEach((code) => {
+  const source = code.textContent;
+  const pattern = /<!--[\s\S]*?-->|<\/?[a-z][\w-]*|\/?>|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:const|let|function|return|if|else|new|true|false)\b/gim;
+  const fragment = document.createDocumentFragment();
+  let position = 0;
+  for (const match of source.matchAll(pattern)) {
+    fragment.append(document.createTextNode(source.slice(position, match.index)));
+    const token = document.createElement("span");
+    token.textContent = match[0];
+    token.className = match[0].startsWith("<!--") ? "syntax-comment" :
+      /^["']/.test(match[0]) ? "syntax-string" :
+      /^</.test(match[0]) || /^(?:>|\/>)$/.test(match[0]) ? "syntax-tag" : "syntax-keyword";
+    fragment.append(token);
+    position = match.index + match[0].length;
+  }
+  fragment.append(document.createTextNode(source.slice(position)));
+  code.replaceChildren(fragment);
+});
+</script></body></html>
